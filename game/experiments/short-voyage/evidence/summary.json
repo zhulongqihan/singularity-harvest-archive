@@ -1,0 +1,400 @@
+{
+  "manifest": {
+    "file": "experiments/short-voyage/index.html",
+    "version": "1.1.0-short.1",
+    "base": "17ad63e0",
+    "bytes": 191043,
+    "sha256": "21dfdfd8e70d8f87ba1365fbf585823af94e66b2a32e936f3c03c91e06ba14ac"
+  },
+  "sampleSha256": "80156d7c8241b694aab5f10a2675cc3482bbd4b738b4c15f3562589fc0ab4b34",
+  "unit": {
+    "passed": 102,
+    "files": [
+      {
+        "name": "tests/simulation.case.ts",
+        "passed": 27
+      },
+      {
+        "name": "tests/saveSession.case.ts",
+        "passed": 12
+      },
+      {
+        "name": "tests/archive.case.ts",
+        "passed": 7
+      },
+      {
+        "name": "tests/loadout.case.ts",
+        "passed": 7
+      },
+      {
+        "name": "tests/voyage.case.ts",
+        "passed": 7
+      },
+      {
+        "name": "tests/skills.case.ts",
+        "passed": 10
+      },
+      {
+        "name": "tests/balance.case.ts",
+        "passed": 8
+      },
+      {
+        "name": "tests/sawExperiment.case.ts",
+        "passed": 7
+      },
+      {
+        "name": "tests/focusExposure.case.ts",
+        "passed": 4
+      },
+      {
+        "name": "tests/coreProgress.case.ts",
+        "passed": 3
+      },
+      {
+        "name": "tests/battlefield.case.ts",
+        "passed": 6
+      },
+      {
+        "name": "tests/postcard.case.ts",
+        "passed": 4
+      }
+    ]
+  },
+  "paired": {
+    "matched": 288,
+    "fields": [
+      "dust",
+      "kills",
+      "cores",
+      "bursts",
+      "maxCombo rounded to .001"
+    ],
+    "pairs": [
+      {
+        "on": "arc",
+        "off": "saw",
+        "n": 72,
+        "enabledMedian": 85387,
+        "disabledMedian": 732395.5,
+        "offWins": 72,
+        "pairedMedianRatio": 8.48623549892654
+      },
+      {
+        "on": "auto",
+        "off": "hands",
+        "n": 72,
+        "enabledMedian": 256599699,
+        "disabledMedian": 6582982421.5,
+        "offWins": 72,
+        "pairedMedianRatio": 25.976772611750757
+      }
+    ]
+  },
+  "layout": {
+    "results": [
+      {
+        "width": 320,
+        "height": 568,
+        "nodes": 24,
+        "minFont": 16,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 360,
+        "height": 640,
+        "nodes": 24,
+        "minFont": 16,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 375,
+        "height": 667,
+        "nodes": 24,
+        "minFont": 16,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "nodes": 24,
+        "minFont": 16,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "nodes": 24,
+        "minFont": 16,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "nodes": 24,
+        "minFont": 16,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 667,
+        "height": 375,
+        "nodes": 24,
+        "minFont": 16,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 740,
+        "height": 360,
+        "nodes": 24,
+        "minFont": 16,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "nodes": 24,
+        "minFont": 16,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "nodes": 24,
+        "minFont": 15,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "nodes": 24,
+        "minFont": 15,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "nodes": 24,
+        "minFont": 15,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "nodes": 24,
+        "minFont": 15,
+        "minTap": 44,
+        "issues": []
+      },
+      {
+        "width": 2560,
+        "height": 1080,
+        "nodes": 24,
+        "minFont": 15,
+        "minTap": 44,
+        "issues": []
+      }
+    ],
+    "errors": []
+  },
+  "playtest": {
+    "engine": "158.0.8127.18",
+    "source": "file:",
+    "offline": true,
+    "realTime": true,
+    "errors": [],
+    "sample": {
+      "imported": true,
+      "originalTier": 100,
+      "originalDisabled": [
+        "grav_auto_nova"
+      ],
+      "trialWrites": 0,
+      "nextDisabled": [],
+      "nextTier": 100
+    },
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "firstRunMouse": 1,
+      "import": {
+        "rejectFuture": true,
+        "cancel": true,
+        "confirm": true,
+        "previousKept": true
+      },
+      "switchesAfterRestart": [
+        "wpn_lightning"
+      ],
+      "sawStillActive": 5,
+      "binaryRestoresBothParents": true,
+      "noRepayment": true,
+      "original": {
+        "seed": 3600441554,
+        "tier": 7,
+        "disabled": [
+          "grav_auto_nova",
+          "wpn_lightning",
+          "eco_time"
+        ],
+        "result": {
+          "dust": 13617,
+          "cores": 0,
+          "kills": 91,
+          "maxCombo": 1,
+          "duration": 20
+        }
+      },
+      "referenceVerified": true,
+      "current": {
+        "tier": 6,
+        "disabled": []
+      },
+      "retryCanvas": {
+        "x": 0,
+        "y": 90,
+        "width": 960,
+        "height": 540
+      },
+      "rows": [
+        [
+          "13,617",
+          "91",
+          "0",
+          "×1.0"
+        ],
+        [
+          "13,617",
+          "91",
+          "0",
+          "×1.0"
+        ]
+      ],
+      "retryWrites": 0,
+      "repeatEarlyWrites": 0
+    },
+    "mobile": {
+      "width": 320,
+      "height": 568,
+      "buys": [
+        {
+          "id": "wpn_saw",
+          "dust": 25,
+          "cores": 0
+        },
+        {
+          "id": "wpn_lightning",
+          "dust": 95,
+          "cores": 0
+        },
+        {
+          "id": "wpn_arc_overload",
+          "dust": 320,
+          "cores": 1
+        },
+        {
+          "id": "grav_horizon",
+          "dust": 20,
+          "cores": 0
+        },
+        {
+          "id": "grav_vortex",
+          "dust": 35,
+          "cores": 0
+        },
+        {
+          "id": "grav_well_mult",
+          "dust": 45,
+          "cores": 0
+        },
+        {
+          "id": "grav_auto_nova",
+          "dust": 140,
+          "cores": 0
+        },
+        {
+          "id": "grav_aftershock",
+          "dust": 220,
+          "cores": 1
+        },
+        {
+          "id": "grav_binary",
+          "dust": 900,
+          "cores": 3
+        }
+      ],
+      "restoredWithoutPayment": true,
+      "disabledAtDeparture": [
+        "grav_auto_nova",
+        "wpn_lightning"
+      ],
+      "restoredBeforeRetry": [],
+      "seed": 3439717875,
+      "touchReleases": 2,
+      "rows": [
+        [
+          "42",
+          "7",
+          "0",
+          "×1.4"
+        ],
+        [
+          "18",
+          "3",
+          "0",
+          "×1.4"
+        ]
+      ],
+      "retryWrites": 0,
+      "rotated": {
+        "x": 193.859375,
+        "y": 0,
+        "width": 180.28125,
+        "height": 320
+      },
+      "recordsVerified": [
+        "lastFlight",
+        "dustRecord",
+        "comboRecord"
+      ]
+    },
+    "protection": {
+      "secondTabWaited": true,
+      "invalidPrimaryPreserved": true,
+      "backupRestored": true,
+      "resetShortOnly": true,
+      "storageDeniedTemporaryRetry": true
+    },
+    "legacyUnchanged": true
+  },
+  "compat": [
+    {
+      "name": "firefox",
+      "version": "159.0",
+      "errors": [],
+      "savedSwitch": true,
+      "earlyFinish": true,
+      "retryWrites": 0,
+      "legacyUnchanged": true
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "errors": [],
+      "savedSwitch": true,
+      "earlyFinish": true,
+      "retryWrites": 0,
+      "legacyUnchanged": true
+    }
+  ]
+}

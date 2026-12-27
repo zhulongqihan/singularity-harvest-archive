@@ -1,0 +1,38 @@
+{
+  "note": "Local user paths and a thread identifier replaced with environment variables. No player data included.",
+  "unchanged": 3680,
+  "changed": {
+    "experiments/market-v2/prototype-v2/smoke.mjs": {
+      "before": "6ae27109b9215e6cdafbc4b9ea5604327b0d8388616e6b87759b885034e1289f",
+      "after": "5c09078b4c5479ab19da5ee78ced73dfef8d42304a8859bc678781bce1a17699"
+    },
+    "experiments/market-v2/release-assets-qa.mjs": {
+      "before": "c13535054a48bbab3ec2f792f7bf769c04890e8c49c17882898848ea008df993",
+      "after": "d7fd5c5502e760dbb0126a8aa8aad5475f8c2eeeed37b3dbfcaa8ef8223d4d87"
+    },
+    "experiments/market-v2/release-preview-qa.mjs": {
+      "before": "69d326e06b19306526f50b038124e35f270e71d64736441fd985103c0b4aa547",
+      "after": "5be4addcdc8fad2795b3e28e665384ddbc571305eb79443c36d36bbb007f4a9a"
+    },
+    "experiments/market-v2/route-entry-qa.mjs": {
+      "before": "e027a2ef9a0147963e66e61b1a0962ea6b5bc3391caf2c91a371fd2932ea528c",
+      "after": "09a0a0dbafbfb62597d1682423a6a9397d2eb10737eb518daac5410595b02d79"
+    },
+    "experiments/market-v2/route-flow-qa.mjs": {
+      "before": "d314e9dd230af551f029bf097d924f177bc5ac44eb6afc5d2b0238a9a9aa7d68",
+      "after": "b00443040fdbb5055f32ff2285a41ddb3b9a6c09c55c4b3978951b48ab579480"
+    },
+    "experiments/market-v2/route-mobile-qa.mjs": {
+      "before": "8b9876c14241f018a533d4d18304d53d13deca50981d25ae2c1399529ab611ac",
+      "after": "20c308b13e695e1e831a3e081d4b2e005ea75e71dce00c27e2571752748cd9e1"
+    },
+    "output/lantern/qa/baseline.mjs": {
+      "before": "9038bb3a4848b9b5eab3fbbdaae4d609a707c0738bc078b3c3c599afed61959c",
+      "after": "8854872b0171f8204905cc9607329fb54f33ad79b15fc6353788d7f04195a551"
+    },
+    "output/last-ferry/wrappers.json": {
+      "before": "62b7189e60816391f8b0061182c114f78dd41550567c96523f7a9119683b9204",
+      "after": "c79f9676fb0e1c6aa94c831367485949973278b86ebb358021db393945827135"
+    }
+  }
+}

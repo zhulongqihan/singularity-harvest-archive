@@ -1,0 +1,288 @@
+/* All controls stay outside the navigable strip, including in short landscape windows. */
+#stage[data-scene=passage] #save-note { display:none }
+#passage {
+  --rim:clamp(16px,3vw,75px);
+  --mast:clamp(66px,10.8vh,128px);
+  --caption:clamp(83px,12.8vh,156px);
+  --hud:clamp(15px,min(1.5vw,2.48vh),32px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:calc(var(--mast) + env(safe-area-inset-top)) minmax(0,1fr) calc(var(--caption) + env(safe-area-inset-bottom));
+  font-size:var(--hud);
+  background:linear-gradient(#051522a6,#031822b5),var(--night) center/cover;
+}
+#river-view { position:relative; min-width:0; min-height:0; grid-row:2; grid-column:1 }
+#channel {
+  display:block;
+  position:absolute;
+  touch-action:none;
+  cursor:crosshair;
+  box-shadow:0 0 60px 22px #02142080;
+}
+#passage[data-phase=sail] #channel,#passage[data-phase=dawn] #channel { cursor:default }
+.river-mast,.river-caption {
+  position:relative;
+  z-index:1;
+  display:grid;
+  align-items:center;
+  grid-column:1/-1;
+  grid-template-columns:1fr auto 1fr;
+  padding-inline:max(var(--rim),env(safe-area-inset-left)) max(var(--rim),env(safe-area-inset-right));
+  text-shadow:0 2px 5px #010f1d;
+  pointer-events:none;
+}
+#passage button { pointer-events:auto }
+.river-mast {
+  grid-row:1;
+  background:linear-gradient(#03131cef,#031823b0 54%,transparent);
+  padding-top:env(safe-area-inset-top);
+}
+.river-home { justify-self:start; font-size:1.03em }
+.river-home .i { color:#ffce88; width:1.38em; height:1.38em }
+.river-mast h2 {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:.85em;
+  white-space:nowrap;
+  font:700 1.5em/1.3 var(--song);
+  letter-spacing:.11em;
+}
+.river-mast h2 i {
+  flex:none;
+  width:.26em;
+  height:.26em;
+  transform:rotate(45deg);
+  background:#ffbd75;
+  box-shadow:0 0 .5em #f8ad5377;
+}
+#river-date { color:#ffd595; font-size:.8em }
+.river-tools { display:flex; justify-self:end; gap:.52em; align-items:center }
+#temporary-trip { color:#ffd597; white-space:nowrap; pointer-events:auto }
+.river-tools .tool { border:1px solid #f8daab66; background:#071e2b99; font-size:1em }
+.river-caption {
+  grid-row:3;
+  grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);
+  padding-bottom:env(safe-area-inset-bottom);
+  background:linear-gradient(transparent,#041822d9 31%,#04151ef7);
+}
+#river-pilot,.river-switch {
+  display:flex;
+  align-items:center;
+  gap:.8em;
+  text-align:left;
+  white-space:nowrap;
+  line-height:1.32;
+  justify-self:start;
+}
+#river-pilot .portrait,.river-switch .portrait { width:clamp(43px,7.5vh,85px) }
+#river-pilot b,.river-switch b { display:block; font:700 1.26em/1.4 var(--song); letter-spacing:.055em }
+#river-pilot small,.river-switch small { display:flex; align-items:center; gap:.35em; color:#ffcf8d; font-size:.85em }
+.river-switch .i { width:1.15em; height:1.15em }
+.river-switch kbd { padding:.02em .25em; line-height:1.2; font-size:.87em; border:1px solid #ffcf8d88; border-radius:3px }
+#passage[data-role="1"] #river-pilot small,#passage[data-role="1"] .river-switch small { color:var(--jade) }
+.river-guide {
+  justify-self:end;
+  border:1px solid #e9c99a80;
+  border-radius:3px;
+  background:#071923d9;
+  padding:.4em .95em;
+  min-height:2.55em;
+}
+.river-guide[aria-pressed=true] { color:var(--jade); border-color:#8ce3d7a8 }
+.river-guide:disabled { visibility:hidden }
+#night-words { text-align:center; padding-inline:.45em; line-height:1.42 }
+#prediction { font-size:1.2em; letter-spacing:.04em; text-wrap:balance }
+.water-count { font-weight:700; color:#8cecff }
+#river-whisper { color:#bcd3d5; margin-top:.18em; font-size:.89em; letter-spacing:.045em }
+#river-whisper:empty { display:none }
+#passage[data-phase=miss] #prediction { color:#ffbd94 }
+.water-result {
+  display:inline-flex;
+  white-space:nowrap;
+  align-items:center;
+  justify-content:center;
+  gap:.4em;
+  color:var(--paper);
+  font-size:.88em;
+  letter-spacing:0;
+}
+.water-result b { display:flex; align-items:center; gap:.4em }
+.water-result b::before { content:''; display:block; width:1.28em; border-top:.15em solid currentColor }
+.water-result.pilot-0 b { color:var(--gold) }
+.water-result.pilot-1 b { color:var(--jade) }
+.water-result.alternative { opacity:.78; margin-left:1.35em }
+.water-result.alternative b::before { border-top-style:dashed }
+.water-result .i { width:1em; height:1em }
+#river-landing { display:none }
+
+/* Morning keeps the sailed route on the left and tucks the passenger's
+   illustrated frame into the journal on the right. */
+#passage[data-phase=dawn] {
+  grid-template-columns:minmax(0,1fr) clamp(324px,35vw,68vh);
+  grid-template-rows:calc(var(--mast) + env(safe-area-inset-top)) minmax(0,1fr);
+  padding-inline:max(var(--rim),env(safe-area-inset-left)) max(var(--rim),env(safe-area-inset-right));
+  padding-bottom:max(2vh,env(safe-area-inset-bottom));
+  column-gap:var(--rim);
+  background:linear-gradient(112deg,#0c2833de,#061923f7 64%),var(--day) center/cover;
+}
+#passage[data-phase=dawn] .river-mast { padding-inline:0; background:none; border-bottom:1px solid var(--line) }
+#passage[data-phase=dawn] .river-caption { display:none }
+#passage[data-phase=dawn] #river-landing {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  min-height:0;
+  text-align:center;
+  gap:clamp(12px,2.5vh,42px);
+  padding-top:1.8vh;
+  animation:river-arrive .26s ease-out;
+}
+@keyframes river-arrive { from { opacity:.9; transform:translateY(4px) } }
+#river-print {
+  width:min(96%,40vh);
+  aspect-ratio:1;
+  position:relative;
+  background:var(--keeper) 100% 0/200% 200%;
+  box-shadow:0 9px 32px #03111785;
+}
+#river-print::after { content:''; position:absolute; inset:4px; border:1px solid #ffdda059 }
+#river-print[data-still=hang] { background-position:0 100% }
+#river-print[data-still=stage] { background-position:100% 100% }
+#river-print[data-still=school] { background:var(--town) 66.6667% 0/400% 300% }
+#river-print[data-still=bath] { background-image:var(--zhou) }
+#river-story { width:100% }
+#river-story #prediction { color:#ffe0a6; font:700 1.73em/1.32 var(--song); letter-spacing:.08em }
+#river-quote { font:500 1.12em/1.56 var(--song); margin-top:.35em }
+#river-next { font-size:.94em; color:#c5dbd9; margin-top:.5em; line-height:1.7; text-wrap:balance }
+#passage[data-night="3"] #river-quote { font-family:var(--sans) }
+#passage[data-night="3"] #river-print { width:min(90%,33vh) }
+.river-actions {
+  display:flex;
+  gap:1.1em;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  width:100%;
+}
+.river-actions button { font-size:.97em; gap:.36em }
+.river-actions .cta { padding-inline:1.3em }
+.river-actions button:not(.cta) { color:#dbddd0 }
+.river-actions button:not(.cta) .i { color:var(--gold) }
+
+@media (hover:none) {
+  .river-switch kbd { display:none }
+}
+@media (orientation:portrait) {
+  #passage {
+    --hud:clamp(14px,3.45vw,25px);
+    --rim:clamp(12px,4vw,36px);
+    --mast:clamp(53px,8.2vh,100px);
+    --caption:clamp(96px,14.2vh,180px);
+  }
+  .river-mast h2 { font-size:1.27em; gap:.5em; letter-spacing:.045em }
+  .river-tools { gap:.4em }
+  .river-tools .tool { width:2.6em; height:2.6em; min-width:35px; min-height:35px; font-size:1.07em }
+  .river-tools [data-a=settings] { display:none }
+  #temporary-trip { position:absolute; left:50%; transform:translateX(-50%); bottom:0; font-size:.78em }
+  .river-home { font-size:1.04em; min-width:36px }
+  .river-home span { display:none }
+  .river-caption {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:1fr auto;
+    padding-bottom:max(.8vh,env(safe-area-inset-bottom));
+    background:linear-gradient(transparent,#041620db 21%,#041721 82%);
+  }
+  #night-words { grid-row:1; grid-column:1/-1; padding-inline:0; line-height:1.43 }
+  #prediction { font-size:1.11em; letter-spacing:0 }
+  #river-whisper { font-size:.93em; margin-top:1px; letter-spacing:.02em }
+  #river-pilot,.river-switch { gap:.72em }
+  #river-pilot .portrait,.river-switch .portrait { width:clamp(35px,5vh,60px) }
+  #river-pilot b,.river-switch b { font-size:1.16em; line-height:1.25 }
+  #river-pilot small,.river-switch small { font-size:.89em }
+  .river-guide { min-height:39px }
+  .water-result { gap:.23em; font-size:.9em }
+  .water-result.alternative { margin-left:.94em }
+  .water-result b { gap:.27em }
+  .water-result b::before { width:1em }
+  #passage[data-phase=dawn] {
+    --hud:clamp(14px,3.92vw,23px);
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:calc(var(--mast) + env(safe-area-inset-top)) min(55vw,32vh) minmax(0,1fr);
+    row-gap:1.4vh;
+    padding-bottom:max(1.5vh,env(safe-area-inset-bottom));
+  }
+  #passage[data-phase=dawn] #river-landing { padding-top:0; gap:2.2vh }
+  #river-print,#passage[data-night="3"] #river-print { width:min(64vw,28.5vh) }
+  #river-story #prediction { font-size:1.58em }
+  #river-quote { margin-top:.32em; font-size:1.14em }
+  #river-next { margin:.42em auto 0; font-size:1em; line-height:1.6; max-width:26em }
+  .river-actions { gap:1.16em }
+  .river-actions button { font-size:1em }
+  .river-actions .cta { padding-inline:1.04em; min-height:43px }
+}
+@media (orientation:portrait) and (max-width:375px) {
+  #passage { --rim:10px }
+  .river-mast h2 { font-size:1.19em }
+  #prediction { font-size:1.04em }
+  #river-next { font-size:.96em }
+  .water-result { font-size:.86em }
+  .water-result.alternative { margin-left:.55em }
+  .river-actions { gap:.85em }
+  .river-actions .cta { padding-inline:.94em }
+}
+@media (orientation:portrait) and (max-height:700px) {
+  #passage[data-phase=dawn] #river-landing { gap:1.3vh }
+  #river-print,#passage[data-night="3"] #river-print { width:22vh }
+  #passage[data-phase=dawn] { --hud:14px }
+  #river-quote { font-size:1.05em }
+  #river-story #prediction { font-size:1.43em }
+}
+@media (orientation:portrait) and (max-height:549px),
+       (orientation:portrait) and (min-aspect-ratio: 3/4) {
+  #passage[data-phase=dawn] #river-landing {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-rows:auto auto;
+    gap:1.6vh 3vw;
+    align-content:center;
+  }
+  #river-print,#passage[data-night="3"] #river-print { width:min(26vw,23vh) }
+  #river-story { text-align:left }
+  #river-story #prediction { font-size:1.37em; letter-spacing:.035em }
+  #river-quote { font-size:1em }
+  #river-quote .water-result { display:flex; justify-content:flex-start; margin:0; gap:.44em; font-size:.97em }
+  #river-next { margin:.35em 0 0; text-wrap:pretty; line-height:1.55 }
+  .river-actions { grid-column:1/-1 }
+}
+@media (orientation:landscape) and (max-height:550px) {
+  #passage { --hud:clamp(13px,1.8vw,16px); --mast:clamp(42px,12vh,62px); --caption:clamp(56px,14.2vh,78px); --rim:2.1vw }
+  .river-mast h2 { font-size:1.29em; gap:.55em; letter-spacing:.06em }
+  .river-tools .tool { width:34px; height:34px; min-width:34px; min-height:34px; font-size:15px }
+  #river-pilot .portrait,.river-switch .portrait { width:34px }
+  #river-pilot,.river-switch { gap:.5em }
+  #river-pilot b,.river-switch b { font-size:1.08em }
+  #river-pilot small,.river-switch small { font-size:.87em }
+  .river-guide { min-height:36px; padding:.3em .7em }
+  #prediction { font-size:1.08em; letter-spacing:0 }
+  .water-result { gap:.26em }
+  .water-result.alternative { margin-left:.84em }
+  #passage[data-phase=dawn] { grid-template-columns:minmax(0,1fr) max(44vw,270px) }
+  #passage[data-phase=dawn] #river-landing { gap:2vh; padding-top:1vh }
+  #river-print { width:min(25vw,32vh) }
+  #passage[data-night="3"] #river-print { width:min(22vw,25vh) }
+  #river-story #prediction { font-size:1.45em }
+  #river-quote { margin-top:.19em; font-size:1.08em }
+  #river-next { margin-top:.27em; line-height:1.5; font-size:.96em }
+  .river-actions { gap:.85em }
+  .river-actions button { min-height:36px; font-size:1em }
+  .river-actions .cta { padding:.45em .95em }
+}
+@media (orientation:landscape) and (max-width:700px) {
+  .river-switch kbd,#river-pilot .portrait { display:none }
+  #river-pilot small,.river-switch small { letter-spacing:0 }
+  .river-tools [data-a=settings] { display:none }
+  .water-result b::before { width:.88em }
+  .water-result.alternative { margin-left:.58em }
+}

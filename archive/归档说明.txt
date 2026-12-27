@@ -1,0 +1,43 @@
+﻿《奇点收割 · 末班渡》公开归档版
+归档日期  2026 年 12 月 27 日
+项目已收尾，开发至此结束。公开归档库 https://github.com/zhulongqihan/singularity-harvest-archive
+原游戏 https://github.com/zhulongqihan/singularity-harvest 保留原有分支、标签和线上试玩。
+
+直接玩
+先完整解压本包，再双击 singularity-harvest\release\index.html。也可单独下载 play-offline.zip，解压后双击 index.html。
+浏览器可能按文件路径区分进度。归档不包括浏览器中的玩家存档。航图 JSON 可在游戏内「设置」中的「保存与读入」恢复。
+游戏、代码、原画、实机录像、原始 Git 历史与旧版研究都在本包。双击实录页可播放视频和查看游戏截图。
+本机路径只作历史记录。为避免公开个人目录和会话标识，7 份旧测试脚本改用 FERRY_CHROME 或 LOCALAPPDATA 定位浏览器，1 份绘图工具记录改用环境变量。详见 public-export.json。游戏本身和其他 3,680 个项目文件内容未变。
+
+完整项目
+文件名为「singularity-harvest-full-20261227.zip」。请解压到一个新的空目录，勿直接覆盖现有项目。
+singularity-harvest 文件夹保存封存时的文件内容，共 3,688 个文件。
+  release\index.html                         最终离线游戏
+  dist\index.html                            原作 v1.0.1
+  experiments\lantern\实录.html               实机视频与 14 张截图
+  experiments\lantern\验收.md                 玩法、测试结论和局限
+  experiments\lantern\README.md               源码与复建方法
+  experiments\2026-review\阅读报告.html       独立审阅和原型
+  experiments\market-research\最终研究报告.md  同类游戏调研
+  output\last-ferry\originals                14 份原画
+  output\lantern\qa                          游戏测试记录
+保留了未提交文件、旧原型、成品打包文件、原版源码与构建产物、研究、实测证据和项目内备份。
+排除了依赖安装目录、测试浏览器、测试配置和个人资料目录、缓存与临时目录。依赖版本见 package-lock.json。
+历史报告中的绝对路径仍按原工作区记录。离线游戏无需安装开发工具。
+
+版本记录
+本地分支  main
+当前提交  663001b6ccccaad90c68c60225ab0b25a87c6ab5
+history.bundle 保存归档时的 Git 历史与标签，可用 git bundle list-heads history.bundle 查看。
+工作区含未提交内容，单独检出 main 不含全部成果。未提交差异以解压出的项目为准。
+要在新目录中连同 Git 历史恢复，先解压总包，在解压目录运行下面三条 PowerShell 命令。
+  git clone --no-checkout --branch main ./history.bundle ./restored
+  git -C ./restored read-tree HEAD
+  Copy-Item -LiteralPath ./git-info-exclude.txt -Destination ./restored/.git/info/exclude
+然后将解压出的 singularity-harvest 内的全部内容连同点文件复制到 restored，保留 restored 自己的 .git。
+本地克隆的 origin 指向归档包，无需连接远程。仅另存了本机 Git 的文件忽略规则，未打包远程配置、钩子或凭据。
+
+校验
+snapshot.json 记录原目录、版本、未提交状态、文件数、排除项和单独成品的 SHA-256。
+files.sha256 列出总包中 singularity-harvest 下所有文件的相对路径与 SHA-256。
+公开仓库的 SHA256SUMS.txt 列出下载文件的校验值。

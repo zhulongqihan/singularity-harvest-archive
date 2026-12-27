@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#191714">
+  <title>今日宜食日 · 奇点收割异闻</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="art.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<main id="game" data-phase="title">
+  <canvas id="sky" aria-label="移向太阳，按住蓄力，松开咬日"></canvas>
+  <header class="mast"><span class="seal" aria-hidden="true">異</span><span>奇点收割 <i>／</i> 食日异闻</span></header>
+  <button type="button" id="sound" aria-pressed="false">声音 · 开</button>
+  <section id="cover" class="copy">
+    <p class="kicker">城 南 木 版 年 画</p>
+    <h1>今日宜<span>食日</span></h1>
+    <p class="verse" id="rumour">城里人都说，敲锣能吓跑天狗。<br>你就是那条狗。</p>
+    <div id="portraits" hidden></div>
+    <button class="primary" data-start>咬一口太阳 <span>↗</span></button>
+    <p class="instructions">追上日轮，按住聚光，松手咬下。<br>锣响时咬得最狠，响过还不松口，碎光就散。</p>
+  </section>
+  <section class="flight" id="flight" hidden>
+    <div class="clock"><small>距日落</small><strong data-time>20.0</strong><small>秒</small></div>
+    <div class="mark-counter"><span data-stance>野犬</span><b data-bites>0</b> 口 <span class="remain" id="remaining"></span></div>
+    <div class="feedback"><strong id="shout"></strong><small data-gong></small></div>
+  </section>
+  <section id="print" class="copy" hidden>
+    <p class="kicker">城 南 画 铺 · 新 刻</p>
+    <h2 data-result-name></h2>
+    <p id="witness" class="verse"></p>
+    <p id="printstats"></p>
+    <p id="ability"></p>
+    <button class="primary" data-replay>照着这张画，再来 <span>↗</span></button>
+    <button class="back" id="back">回画铺</button>
+  </section>
+</main>
+</body></html>

@@ -1,0 +1,75 @@
+#home .board {
+  gap: .85em;
+  padding-inline: 1.06em;
+  letter-spacing: .085em;
+}
+#home .home-actions { width: max-content }
+#home .dock-links.full { gap: clamp(15px, calc(var(--s) * 2), 48px) }
+#stage[data-scene=crossing] #save-note {
+  display: inline-flex;
+  top: max(74px, 12.3vh);
+  bottom: auto;
+}
+#tip small {
+  display: block;
+  color: #a9dfd4;
+  font-size: max(12px, .79em);
+  font-weight: 400;
+  letter-spacing: .02em;
+}
+@media (max-aspect-ratio: 9/10) {
+  #home .home-actions { gap: 3.8vw }
+  #home .board {
+    font-size: clamp(16px, 4.8vw, 30px);
+    padding-inline: .88em;
+    gap: .6em;
+    letter-spacing: .06em;
+  }
+  #home .dock-links {
+    width: calc(100% - var(--edge) * 2);
+    max-width: 520px;
+    justify-content: space-between;
+    gap: 0;
+  }
+  #home .dock-links.full { gap: 0 }
+  #home .dawn-link { gap: .33em }
+  #home .story { line-height: 1.4 }
+}
+@media (max-width: 540px) {
+  #home .dock-links.full .i { display: none }
+  #home .dock-links.full button { letter-spacing: .04em }
+}
+@media (max-width: 355px) {
+  #home .dawn-link, #home .dock-links button { font-size: 14px }
+  #home .dock-links button { gap: .32em }
+  #home .board { padding-inline: .86em }
+  #home .board .i { display: none }
+}
+@media (max-width: 315px) {
+  #home .board { padding-inline: .65em; font-size: 15px }
+  #home .dawn-link .i, #home .dock-links .i { display: none }
+  #home .dock-links.full button { font-size: 13px; letter-spacing: 0 }
+}
+@media (max-width: 640px) and (orientation: landscape) {
+  #home .dock-links.full .i { display: none }
+  #home .home-actions { gap: 12px }
+  #home .board { font-size: 17px; padding-inline: .85em; gap: .55em }
+}
+@media (orientation: landscape) and (max-height: 450px) {
+  #tip small { font-size: 12px; line-height: 1.25 }
+  #stage[data-scene=crossing] #save-note { top: max(48px, 13.8vh) }
+}
+@media (orientation: portrait) {
+  #stage[data-scene=crossing] #save-note { top: max(64px, 10vh) }
+}
+@media (orientation: portrait) and (max-height: 680px) {
+  #crossing .night-top { height: 56px }
+  #stage[data-scene=crossing] #save-note { top: 56px }
+  #crossing .night-bottom {
+    min-height: 0;
+    row-gap: 2px;
+    padding-block: 5px max(6px, env(safe-area-inset-bottom));
+  }
+  #crossing .night-bottom .plain { min-height: 37px }
+  #crossing .instruction { line-height: 1.32 }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061a25">
+<title>奇点收割 · 第一晚入口原型</title>
+<style>
+:root{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;color:#fff1d6;background:#061923;--gold:#ffc477;--jade:#88e5da;--navy:#061923;--soft:#cbd8d5}
+*{box-sizing:border-box}html,body,#app{margin:0;width:100%;height:100%;overflow:hidden}body{touch-action:none;user-select:none;background:var(--navy)}
+#game{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#veil{position:absolute;inset:0;background:linear-gradient(90deg,#03141edc 0%,#03141e7a 34%,transparent 72%),linear-gradient(0deg,#03141e9c,transparent 35%);pointer-events:none}
+#guide{position:absolute;left:max(22px,5vw);top:max(22px,6vh);z-index:2;width:min(370px,83vw);pointer-events:none;text-shadow:0 2px 12px #000b}
+.kicker{color:var(--gold);letter-spacing:.18em;font-size:13px;margin:0 0 10px}.title{font:700 clamp(30px,4vw,58px)/1.12 Georgia,"Noto Serif CJK SC",serif;letter-spacing:.07em;margin:0 0 14px}.lede{font-size:clamp(16px,1.7vw,21px);line-height:1.7;margin:0;color:#fff0cf}.lede strong{color:var(--gold)}
+#objective{margin:14px 0 0;padding:12px 14px;border:1px solid #e8bd776e;border-radius:7px;background:#061b25c9;font-size:16px;line-height:1.5;box-shadow:0 8px 25px #0005}
+#preview{margin:10px 0 0;color:var(--jade);font-size:14px;line-height:1.5}
+#hud{position:absolute;right:max(18px,4vw);top:max(18px,4vh);z-index:3;text-align:right;pointer-events:none}.hud-card{display:inline-flex;flex-direction:column;align-items:flex-end;gap:4px;padding:10px 13px;border:1px solid #f0c68070;background:#061a24cf;border-radius:7px;min-width:190px}.hud-label{font-size:12px;color:#afc6c2;letter-spacing:.12em}.hud-value{font-size:20px;font-weight:700;color:var(--gold)}#timer{font-variant-numeric:tabular-nums;color:#fff1d6}
+#hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;width:min(600px,90vw);text-align:center;color:#dce7e0;font-size:14px;padding:9px 14px;background:#061b25c7;border:1px solid #b6dfd466;border-radius:999px;pointer-events:none}
+.panel{position:absolute;left:50%;right:auto;bottom:50%;transform:translate(-50%,50%);z-index:8;width:min(520px,90vw);padding:26px 28px;border:1px solid #eec47eaa;background:linear-gradient(145deg,#143744f7,#061b25f7);box-shadow:0 18px 80px #000b;border-radius:10px;text-align:center}.panel h2{margin:0 0 8px;font:700 clamp(27px,4vw,44px)/1.2 Georgia,"Noto Serif CJK SC",serif}.panel p{margin:8px 0;color:#d4e1dd;line-height:1.7}.panel .change{margin:18px 0;padding:14px;background:#071d28;border:1px solid #91e4d878;border-radius:7px;color:#b6fff2}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{min-height:44px;padding:10px 18px;border-radius:5px;border:1px solid #f1d0909e;background:#ffc477;color:#20160c;font-weight:700;cursor:pointer}.actions button.alt{background:#0b2a35;color:#ffe7b6}.actions button:focus-visible{outline:3px solid #96f4e9;outline-offset:3px}
+#legend{position:absolute;left:max(18px,4vw);bottom:max(20px,4vh);z-index:3;display:flex;align-items:center;gap:9px;color:#d5e5df;font-size:13px;pointer-events:none}.dot{width:10px;height:10px;border-radius:50%;background:#65e6ff;box-shadow:0 0 16px #65e6ff}.line{width:28px;height:2px;background:var(--gold);box-shadow:0 0 8px #ffc477}
+@media(max-width:600px){#guide{top:18px;left:18px;width:min(330px,86vw)}.title{font-size:34px}.lede{font-size:15px}#objective{font-size:14px;padding:10px 12px}#hud{top:16px;right:16px}.hud-card{min-width:148px}.hud-value{font-size:17px}#hint{bottom:16px;font-size:12px}.panel{padding:22px 18px}}
+</style>
+</head>
+<body>
+<main id="app" aria-label="第一晚入口原型">
+<canvas id="game" aria-label="按住蓝星拖到灯塔，松手开船"></canvas><div id="veil"></div>
+<section id="guide">
+  <p class="kicker">隔离原型 · 第一晚</p>
+  <h1 class="title">先把灯点亮</h1>
+  <p class="lede">这一晚只做一件事。<strong>把两颗蓝星送到灯塔。</strong></p>
+  <p id="objective" data-testid="objective">目标 2 颗　·　松手前先看预演</p>
+  <p id="preview" data-testid="preview">按住左下的蓝星，拖向右侧灯塔。金线会告诉你将要发生什么。</p>
+</section>
+<section id="hud" aria-live="polite"><div class="hud-card"><span class="hud-label">本次预演</span><span id="hud-value" class="hud-value">尚未按住</span><span id="timer">20 秒以内，慢慢看</span></div></section>
+<div id="legend"><span class="dot"></span><span>蓝星</span><span class="line"></span><span>预计航线</span></div>
+<div id="hint">按住蓝星，拖到灯塔，再松手。第一次不用换船工，也不用排班。</div>
+<section id="morning-consequence" data-testid="morning-consequence" class="panel" hidden>
+  <h2>灯塔亮了</h2><p>你刚才那条线留下了第一处变化。</p><p class="change">世界变化　·　灯塔从水面上亮起来了</p>
+  <div class="actions"><button id="go-night-two">开第二夜</button><button id="retry" class="alt">再试一次</button></div>
+</section>
+<section id="night-two" data-testid="night-two" class="panel" hidden>
+  <h2>第二夜</h2><p>旧浪停在灯塔旁。下一次你可以决定，是沿着旧浪借力，还是自己画一条新线。</p><p class="change">新规则只出现一条　·　旧浪会改变航线</p>
+  <div class="actions"><button id="back-night">回到第一夜</button></div>
+</section>
+</main>
+<script>
+(()=>{
+  const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
+  const img={night:new Image(),day:new Image(),piers:new Image(),fleet:new Image()};
+  for(const k of Object.keys(img))img[k].src='assets/'+k+'.webp';
+  const state={night:1,active:false,success:false,arrival:false,previewStars:0,objectiveStars:2,morningChange:'',nightTwoChange:'',path:[],time:20};
+  const start={x:.13,y:.77},target={x:.83,y:.35};
+  const stars=[{x:.31,y:.68},{x:.49,y:.55}];
+  let dpr=1,w=1,h=1,raf=0,last=performance.now();
+  const $=s=>document.querySelector(s);
+  function resize(){dpr=Math.min(2,window.devicePixelRatio||1);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+  function point(p){return{x:p.x*w,y:p.y*h}}
+  function pointer(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/w,y:(e.clientY-r.top)/h}}
+  function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+  function segDist(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p.x-(a.x+dx*t),p.y-(a.y+dy*t))}
+  function pathHits(p){if(p.length<2)return 0;let n=0;for(const s of stars){for(let i=1;i<p.length;i++){if(segDist(s,p[i-1],p[i])<.075){n++;break}}}return n}
+  function cover(image){if(!image.complete||!image.naturalWidth)return;const scale=Math.max(w/image.naturalWidth,h/image.naturalHeight),iw=image.naturalWidth*scale,ih=image.naturalHeight*scale;ctx.drawImage(image,(w-iw)/2,(h-ih)/2,iw,ih)}
+  function sheet(image,col,row,x,y,ww,hh){if(!image.complete||!image.naturalWidth)return;const sw=image.naturalWidth/3,sh=image.naturalHeight/2;ctx.drawImage(image,col*sw,row*sh,sw,sh,x-ww/2,y-hh/2,ww,hh)}
+  function glow(x,y,color='#65e6ff',r=36){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color+'ee');g.addColorStop(.32,color+'70');g.addColorStop(1,color+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+  function drawNode(p,label,kind){const q=point(p);ctx.save();if(kind==='target'){glow(q.x,q.y,state.success?'#ffc477':'#f2c36e',58)}else glow(q.x,q.y,'#65e6ff',28);ctx.fillStyle=kind==='target'?'#ffc477':'#65e6ff';ctx.beginPath();ctx.arc(q.x,q.y,kind==='target'?8:6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff3c7';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#fff0c8';ctx.font='600 14px Microsoft YaHei UI, sans-serif';ctx.textAlign='center';ctx.fillText(label,q.x,q.y+(kind==='target'?78:-18));ctx.restore()}
+  function draw(){ctx.clearRect(0,0,w,h);cover(img.night);const p1=point({x:.12,y:.77}),p2=point({x:.83,y:.35});sheet(img.piers,0,0,p1.x,p1.y,120,92);sheet(img.piers,0,1,p2.x,p2.y,115,118);for(const s of stars)drawNode(s,'', 'star');drawNode(target,'灯塔','target');
+    if(state.path.length){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#ffc477';ctx.shadowColor='#ffc477';ctx.shadowBlur=12;ctx.lineWidth=4;ctx.beginPath();state.path.forEach((p,i)=>{const q=point(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle='#fff2bd';ctx.lineWidth=1;ctx.stroke();ctx.restore();const end=point(state.path[state.path.length-1]);sheet(img.fleet,0,0,end.x,end.y-20,145,80)}
+    if(state.active&&state.path.length>1){const last=point(state.path[state.path.length-1]);ctx.save();ctx.setLineDash([6,8]);ctx.strokeStyle='#8ce3d7aa';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.restore()}
+  }
+  function updatePreview(){state.previewStars=pathHits(state.path);state.arrival=state.path.length>1&&dist(state.path[state.path.length-1],target)<.12;$('#hud-value').textContent=state.previewStars+' / '+state.objectiveStars+' 颗 · '+(state.arrival?'可抵达灯塔':'还没接到灯塔');$('#preview').textContent=state.active?'预演　'+state.previewStars+' 颗星　·　'+(state.arrival?'松手会抵达灯塔':'继续拖到灯塔，松手前再看一次'):state.success?'已经抵达。看明早会看到唯一的变化。':'按住左下的蓝星，拖向右侧灯塔。金线会告诉你将要发生什么。';}
+  function onDown(e){if(state.success)return;e.preventDefault();canvas.setPointerCapture?.(e.pointerId);state.active=true;state.path=[pointer(e),pointer(e)];updatePreview();draw()}
+  function onMove(e){if(!state.active)return;e.preventDefault();state.path.push(pointer(e));updatePreview();draw()}
+  function onUp(e){if(!state.active)return;e.preventDefault();state.path.push(pointer(e));state.active=false;updatePreview();draw();if(state.arrival&&state.previewStars>=state.objectiveStars){state.success=true;state.arrival=true;state.morningChange='灯塔亮起';$('#hint').textContent='送到了。你刚才的线会留在明早。';$('#preview').textContent='结果　·　两颗蓝星已送到灯塔。下一步只看一个变化。';$('#hud-value').textContent='成功　·　2 颗已抵达';setTimeout(()=>$('#morning-consequence').hidden=false,220)}else{$('#hint').textContent=state.previewStars<state.objectiveStars?'还少一颗星，按住再试。':'船还没接到灯塔，拖得更远一些。';}}
+  function reset(){state.active=false;state.success=false;state.arrival=false;state.previewStars=0;state.morningChange='';state.nightTwoChange='';state.path=[];$('#morning-consequence').hidden=true;$('#night-two').hidden=true;$('#hint').textContent='按住蓝星，拖到灯塔，再松手。第一次不用换船工，也不用排班。';$('#hud-value').textContent='尚未按住';$('#preview').textContent='按住左下的蓝星，拖向右侧灯塔。金线会告诉你将要发生什么。';draw()}
+  function completeDemo(){state.path=[{x:start.x,y:start.y},{x:.31,y:.68},{x:.49,y:.55},{x:target.x,y:target.y}];state.previewStars=2;state.arrival=true;state.success=true;state.morningChange='灯塔亮起';$('#morning-consequence').hidden=false;updatePreview();draw()}
+  canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onUp);window.addEventListener('resize',resize);$('#retry').addEventListener('click',reset);$('#go-night-two').addEventListener('click',()=>{state.night=2;state.nightTwoChange='旧浪亮在灯塔旁';$('#morning-consequence').hidden=true;$('#night-two').hidden=false});$('#back-night').addEventListener('click',reset);
+  function runCanonical(){const canonical=[{x:start.x,y:start.y},...stars.map(s=>({x:s.x,y:s.y})),{x:target.x,y:target.y}];const previewStars=pathHits(canonical);const previewDestination=dist(canonical[canonical.length-1],target)<.12?'灯塔':'未抵达';completeDemo();return{preview:{stars:previewStars,destination:previewDestination},actual:{stars:state.previewStars,destination:state.arrival?'灯塔':'未抵达'},morning:{id:'lighthouse',before:'灯塔熄灭',after:'灯塔亮起'},nextNight:{visible:true,cause:'旧浪亮在灯塔旁'}}}
+  window.__marketV2Test={snapshot:()=>({objectiveStars:state.objectiveStars,previewStars:state.previewStars,arrival:state.arrival,morningChange:state.morningChange,nightTwoChange:state.nightTwoChange}),completeDemo,runCanonical,reset,points:()=>({start,target,stars})};
+  function loop(now){if(now-last>1000&&state.active){state.time=Math.max(0,state.time-1);last=now;$('#timer').textContent=state.time+' 秒';}raf=requestAnimationFrame(loop)}
+  Promise.all(Object.values(img).map(x=>new Promise(r=>x.complete?r():x.addEventListener('load',r,{once:true})))).then(()=>{resize();requestAnimationFrame(loop)});
+})();
+</script>
+</body>
+</html>

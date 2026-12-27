@@ -1,0 +1,87 @@
+{
+  "archivedAt": "2026-12-27T23:23:23+08:00",
+  "origin": "F:\\singularity-harvest",
+  "branch": "main",
+  "head": "663001b6ccccaad90c68c60225ab0b25a87c6ab5",
+  "refs": [
+    "refs/heads/main 663001b6ccccaad90c68c60225ab0b25a87c6ab5",
+    "refs/remotes/origin/main 663001b6ccccaad90c68c60225ab0b25a87c6ab5",
+    "refs/tags/v1.0.0 6ec34bf093f8b61fab98e6535d7ec2ae2eebbe26",
+    "refs/tags/v1.0.1 352c6186db708800eeff324802c9ad8337bb49bf"
+  ],
+  "worktree": "## main...origin/main\n M package.json\n?? AGENTS.md\n?? experiments/\n?? prototypes/\n?? release/\n?? scripts/route-playtest.mjs\n",
+  "bundle": "32a6823818783c487213e579ab8e942e1fba7af7305a4e994c730cc22b719ffb",
+  "count": 3688,
+  "bytes": 2052643368,
+  "byRoot": {
+    ".gitattributes": 1,
+    ".gitignore": 1,
+    "AGENTS.md": 1,
+    "index.html": 1,
+    "package-lock.json": 1,
+    "package.json": 1,
+    "README.md": 1,
+    "tsconfig.json": 1,
+    "vite.config.ts": 1,
+    ".github": 1,
+    "dist": 4,
+    "docs": 8,
+    "experiments": 1081,
+    "output": 2539,
+    "prototypes": 5,
+    "public": 2,
+    "release": 5,
+    "scripts": 6,
+    "src": 23,
+    "tests": 5
+  },
+  "skippedDirectories": {
+    ".git": 1,
+    "node_modules": 4,
+    "npm-cache": 2,
+    "test-browsers": 1,
+    "tmp": 12,
+    "temp": 6,
+    "vite": 4,
+    "app": 4,
+    "cache": 95,
+    "config": 4,
+    "data": 4,
+    "home": 10,
+    "npm": 5,
+    "roaming": 4,
+    "appdata": 7,
+    "localappdata": 7,
+    "userprofile": 5,
+    "xdg_cache_home": 5,
+    "xdg_config_home": 5,
+    "xdg_data_home": 5,
+    "browsers": 6,
+    "old-cache": 1,
+    "browser-cache": 1,
+    "node-cache": 1,
+    "pycache": 1,
+    ".vitest-cache": 1,
+    "crash": 1,
+    "portable-profile": 1,
+    "profiles": 1
+  },
+  "art": 14,
+  "release": {
+    "release/index.html": [
+      "末班渡.html",
+      "c63b2ca319350d021c5ba03f3fce04fd770ecdc19a6ce994f92bc6d0e2f47354"
+    ],
+    "release/奇点收割-末班渡-离线版.zip": [
+      "奇点收割-末班渡-离线版.zip",
+      "13f70bbc0096cf77a1394e1f3676eb628a099cc2f693462d605602f9016a83a8"
+    ],
+    "experiments/lantern/evidence/临江四夜.mp4": [
+      "临江四夜.mp4",
+      "4268bc9c860e5ff964922540e6e468bebf5de560419d7eef317344679426fe12"
+    ]
+  },
+  "originalBytes": 2052642938,
+  "publicArchive": true,
+  "publicChanges": 8
+}

@@ -1,0 +1,714 @@
+{
+  "html": "c63b2ca319350d021c5ba03f3fce04fd770ecdc19a6ce994f92bc6d0e2f47354",
+  "bytes": 8840338,
+  "zip": {
+    "file": "奇点收割-末班渡-离线版.zip",
+    "bytes": 6532954,
+    "sha256": "13f70bbc0096cf77a1394e1f3676eb628a099cc2f693462d605602f9016a83a8",
+    "opened": true
+  },
+  "film": {
+    "frames": 2045,
+    "width": 1280,
+    "height": 720,
+    "seconds": 68.16666666666667,
+    "fps": 30,
+    "verified": {
+      "decodedFrames": 2045,
+      "keyframes": 39,
+      "decodedSamples": 3272704,
+      "sampledLumaPSNR": {
+        "home": 50.5,
+        "night-1": 51.92,
+        "held-1": 51.72,
+        "sailing-1": 51.45,
+        "dawn-1": 51.81,
+        "night-2": 51,
+        "held-2": 50.94,
+        "sailing-2": 49.5,
+        "dawn-2": 51.61,
+        "night-3": 50.28,
+        "held-3": 50.78,
+        "held-yun": 49.96,
+        "sailing-3": 50.85,
+        "dawn-3": 52.37,
+        "fourth": 51.64,
+        "waiting": 56.45,
+        "origin": 57.98,
+        "stars": 48.62,
+        "choice-0": 50.67,
+        "loss-0": 52.73,
+        "choice-1": 52.25,
+        "loss-1": 53.2,
+        "preview": 51.76,
+        "transfer": 51.82,
+        "arrival": 54.17,
+        "end": 52.35
+      },
+      "peak": 0.8246304392814636,
+      "rmsDb": -24.50838001368207,
+      "sha256": "4268bc9c860e5ff964922540e6e468bebf5de560419d7eef317344679426fe12",
+      "bytes": 18281267,
+      "htmlSha256": "c63b2ca319350d021c5ba03f3fce04fd770ecdc19a6ce994f92bc6d0e2f47354",
+      "gain": 2.323590498782664
+    }
+  },
+  "protected": {
+    "priorReview": 697,
+    "originalProject": 53,
+    "originals": 14,
+    "sha256": "90382cf6cfb151763b93aa3dea148a6b6b9ae2c9d1299b91ef7abf941440ead5",
+    "sourceClean": true
+  },
+  "art": 14,
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "158.0.8127.18",
+      "checks": [
+        "cold",
+        "classic"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "checks": [
+        "cold",
+        "classic"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "checks": [
+        "cold",
+        "classic"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "sailing",
+      "elapsedSeconds": 1.8
+    },
+    {
+      "name": "trip",
+      "elapsedSeconds": 0.3
+    },
+    {
+      "name": "adaptive",
+      "elapsedSeconds": 0.3
+    },
+    {
+      "name": "seasons",
+      "elapsedSeconds": 9.3
+    },
+    {
+      "name": "requests",
+      "elapsedSeconds": 35.8
+    },
+    {
+      "name": "voyage",
+      "elapsedSeconds": 122.1
+    },
+    {
+      "name": "edge",
+      "elapsedSeconds": 46.8
+    },
+    {
+      "name": "safety",
+      "elapsedSeconds": 75.3
+    },
+    {
+      "name": "harbour",
+      "elapsedSeconds": 82.7
+    },
+    {
+      "name": "story",
+      "elapsedSeconds": 47.1
+    },
+    {
+      "name": "offline",
+      "elapsedSeconds": 97.1
+    },
+    {
+      "name": "pace",
+      "elapsedSeconds": 87.9
+    }
+  ],
+  "routeComparison": [
+    {
+      "role": 0,
+      "dest": 3,
+      "hits": 3
+    },
+    {
+      "role": 1,
+      "dest": 5,
+      "hits": 4
+    },
+    {
+      "role": 0,
+      "dest": 3,
+      "hits": 2
+    },
+    {
+      "role": 1,
+      "dest": 5,
+      "hits": 3
+    }
+  ],
+  "branches": [
+    {
+      "name": "stable-lu",
+      "night4": {
+        "night": 3,
+        "active": "river",
+        "lines": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "name": "stable-yun",
+      "night4": {
+        "night": 3,
+        "active": "river",
+        "lines": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "adventure-lu",
+      "night4": {
+        "night": 3,
+        "active": "river",
+        "lines": [
+          [
+            4,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "name": "adventure-yun",
+      "night4": {
+        "night": 3,
+        "active": "river",
+        "lines": [
+          [
+            4,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "touch",
+      "night4": {
+        "night": 3,
+        "active": "river",
+        "lines": [
+          [
+            4,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            5
+          ]
+        ]
+      }
+    }
+  ],
+  "gestures": 21,
+  "storageAndControls": [
+    "keyboard",
+    "double-1280",
+    "double-320",
+    "double-568",
+    "keep",
+    "replace",
+    "two-tabs",
+    "quota-crossings",
+    "quota-harbours",
+    "corrupt",
+    "blocked"
+  ],
+  "longPlay": {
+    "explore": {
+      "river": {
+        "attempts": 255,
+        "noLanding": 24,
+        "crewChanges": 39,
+        "requestImproved": 42,
+        "withTransfer": 14,
+        "allDirect": 8,
+        "allPairsDirect": 0,
+        "distinctNetworks": 23,
+        "distinctPassengerStates": 15,
+        "alternatives": {
+          "10": 8,
+          "50": 7
+        }
+      },
+      "snow": {
+        "attempts": 255,
+        "noLanding": 16,
+        "crewChanges": 39,
+        "requestImproved": 46,
+        "withTransfer": 34,
+        "allDirect": 3,
+        "allPairsDirect": 1,
+        "distinctNetworks": 39,
+        "distinctPassengerStates": 30,
+        "alternatives": {
+          "10": 8,
+          "50": 10
+        }
+      }
+    },
+    "fixed": {
+      "river": {
+        "attempts": 50,
+        "noLanding": 0,
+        "crewChanges": 0,
+        "requestImproved": 1,
+        "withTransfer": 0,
+        "allDirect": 0,
+        "allPairsDirect": 0,
+        "distinctNetworks": 1,
+        "distinctPassengerStates": 1,
+        "alternatives": {
+          "10": 1,
+          "50": 1
+        }
+      },
+      "snow": {
+        "attempts": 50,
+        "noLanding": 0,
+        "crewChanges": 0,
+        "requestImproved": 1,
+        "withTransfer": 0,
+        "allDirect": 0,
+        "allPairsDirect": 0,
+        "distinctNetworks": 1,
+        "distinctPassengerStates": 1,
+        "alternatives": {
+          "10": 1,
+          "50": 1
+        }
+      }
+    },
+    "protected": {
+      "river": {
+        "attempts": 50,
+        "noLanding": 0,
+        "crewChanges": 1,
+        "requestImproved": 3,
+        "withTransfer": 0,
+        "allDirect": 47,
+        "allPairsDirect": 0,
+        "distinctNetworks": 3,
+        "distinctPassengerStates": 3,
+        "alternatives": {
+          "10": 1,
+          "50": 1
+        }
+      },
+      "snow": {
+        "attempts": 50,
+        "noLanding": 0,
+        "crewChanges": 2,
+        "requestImproved": 2,
+        "withTransfer": 0,
+        "allDirect": 48,
+        "allPairsDirect": 48,
+        "distinctNetworks": 2,
+        "distinctPassengerStates": 2,
+        "alternatives": {
+          "10": 1,
+          "50": 1
+        }
+      }
+    }
+  },
+  "story": {
+    "name": "keeper",
+    "screenshots": [
+      "keeper-old-boat.png",
+      "keeper-morning-2.png",
+      "keeper-choose.png",
+      "keeper-morning-3.png",
+      "keeper-ready.png",
+      "keeper-waiting.png",
+      "keeper-release.png",
+      "keeper-two-choices.png",
+      "keeper-loss-0.png",
+      "keeper-loss-1.png",
+      "keeper-preview.png",
+      "keeper-changing.png",
+      "keeper-show.png",
+      "keeper-sunrise.png",
+      "keeper-fifth.png"
+    ],
+    "request": "守灯人灯塔→戏台",
+    "guidance": "第四夜·按住蓝星拖动，渡口亮了松手右下选菜场，瞄准戏台，让守灯人换船",
+    "beforeChoosing": [
+      "一班菜场换船\n经夜校·老师没船",
+      "二班菜场换船\n经澡堂·周师傅没船"
+    ],
+    "choices": [
+      [
+        "厂长\n厂门 → 澡堂\n直达 → 直达",
+        "周师傅\n澡堂 → 菜场\n直达 → 直达",
+        "菜贩\n菜场 → 夜校\n直达 → 没船",
+        "守灯人\n灯塔 → 戏台\n没船 → 在菜场换船",
+        "老师\n夜校 → 厂门\n直达 → 没船",
+        "鼓手\n戏台 → 菜场\n没船 → 直达"
+      ],
+      [
+        "厂长\n厂门 → 澡堂\n直达 → 没船",
+        "周师傅\n澡堂 → 菜场\n直达 → 没船",
+        "菜贩\n菜场 → 夜校\n直达 → 直达",
+        "守灯人\n灯塔 → 戏台\n没船 → 在菜场换船",
+        "老师\n夜校 → 厂门\n直达 → 直达",
+        "鼓手\n戏台 → 菜场\n没船 → 直达"
+      ]
+    ],
+    "arrival": "“赶上了。第一声锣刚响。”",
+    "ending": "灯还挂在菜场。先去看戏，散场再来取。",
+    "fifth": "厂长厂门→澡堂",
+    "undo": true,
+    "ok": true
+  },
+  "flights": [
+    {
+      "port": "临江",
+      "x": 290,
+      "y": 339,
+      "mass": 12,
+      "stops": [
+        "澡堂",
+        "菜场"
+      ],
+      "natural": true,
+      "trial": false,
+      "frames": {
+        "count": 1113,
+        "ms": 18616,
+        "fps": 59.8,
+        "p95Ms": 16.8
+      },
+      "elapsedMs": 20792
+    },
+    {
+      "port": "临江",
+      "x": 348,
+      "y": 145,
+      "mass": 7,
+      "stops": [
+        "夜校"
+      ],
+      "natural": false,
+      "trial": false
+    },
+    {
+      "port": "临江",
+      "x": 379,
+      "y": 330,
+      "mass": 11,
+      "stops": [
+        "澡堂"
+      ],
+      "natural": false,
+      "trial": false
+    },
+    {
+      "port": "雪港",
+      "x": 339,
+      "y": 195,
+      "mass": 9,
+      "stops": [
+        "澡堂",
+        "菜场"
+      ],
+      "natural": false,
+      "trial": false
+    },
+    {
+      "port": "雪港",
+      "x": 339,
+      "y": 195,
+      "mass": 9,
+      "stops": [
+        "澡堂",
+        "菜场"
+      ],
+      "natural": false,
+      "trial": true
+    }
+  ],
+  "retirements": [
+    {
+      "slot": 0,
+      "entry": "周师傅\n澡堂 → 菜场\n直达 → 没船"
+    },
+    {
+      "slot": 1,
+      "entry": "老师\n夜校 → 厂门\n直达 → 在澡堂换船"
+    }
+  ],
+  "cover": {
+    "port": "雪港",
+    "pilot": "云姨",
+    "boarding": "云姨\n篷船 · 雪港"
+  },
+  "badFiles": 7,
+  "passengerScreens": 26,
+  "performance": [
+    {
+      "name": "1280x720-normal",
+      "coverMs": 1198.15,
+      "held": {
+        "seconds": 2.63,
+        "frames": 157,
+        "fps": 59.24,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "p99Ms": 16.8,
+        "over25": 2,
+        "over50": 0
+      },
+      "sailing": {
+        "seconds": 2.38,
+        "frames": 141,
+        "fps": 58.74,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "p99Ms": 16.8,
+        "over25": 2,
+        "over50": 0
+      },
+      "fourth": {
+        "seconds": 5.23,
+        "frames": 299,
+        "fps": 56.95,
+        "medianMs": 16.7,
+        "p95Ms": 33.2,
+        "p99Ms": 33.4,
+        "over25": 16,
+        "over50": 0
+      }
+    },
+    {
+      "name": "390x844-normal",
+      "coverMs": 1182.62,
+      "held": {
+        "seconds": 2.23,
+        "frames": 135,
+        "fps": 60,
+        "medianMs": 16.7,
+        "p95Ms": 16.7,
+        "p99Ms": 16.8,
+        "over25": 0,
+        "over50": 0
+      },
+      "sailing": {
+        "seconds": 2.35,
+        "frames": 140,
+        "fps": 59.15,
+        "medianMs": 16.7,
+        "p95Ms": 16.7,
+        "p99Ms": 16.8,
+        "over25": 1,
+        "over50": 0
+      },
+      "fourth": {
+        "seconds": 5.82,
+        "frames": 330,
+        "fps": 56.56,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "p99Ms": 33.4,
+        "over25": 17,
+        "over50": 1
+      }
+    },
+    {
+      "name": "1920x1080-normal",
+      "coverMs": 1095.21,
+      "held": {
+        "seconds": 2.45,
+        "frames": 141,
+        "fps": 57.15,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "p99Ms": 33.3,
+        "over25": 7,
+        "over50": 0
+      },
+      "sailing": {
+        "seconds": 2.38,
+        "frames": 142,
+        "fps": 59.16,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "p99Ms": 16.8,
+        "over25": 1,
+        "over50": 0
+      },
+      "fourth": {
+        "seconds": 5.35,
+        "frames": 301,
+        "fps": 56.08,
+        "medianMs": 16.7,
+        "p95Ms": 33.3,
+        "p99Ms": 33.4,
+        "over25": 20,
+        "over50": 0
+      }
+    },
+    {
+      "name": "1920x1080-light",
+      "coverMs": 1135.91,
+      "held": {
+        "seconds": 1.93,
+        "frames": 117,
+        "fps": 60,
+        "medianMs": 16.7,
+        "p95Ms": 16.7,
+        "p99Ms": 16.8,
+        "over25": 0,
+        "over50": 0
+      },
+      "sailing": {
+        "seconds": 2.38,
+        "frames": 139,
+        "fps": 57.9,
+        "medianMs": 16.7,
+        "p95Ms": 16.7,
+        "p99Ms": 33.4,
+        "over25": 3,
+        "over50": 1
+      },
+      "fourth": {
+        "seconds": 6.3,
+        "frames": 339,
+        "fps": 53.65,
+        "medianMs": 16.7,
+        "p95Ms": 33.4,
+        "p99Ms": 33.4,
+        "over25": 35,
+        "over50": 2
+      }
+    }
+  ],
+  "screens": {
+    "雪港近路.png": {
+      "width": 320,
+      "height": 568,
+      "sha256": "891039985da9f7e060f5e286f0f1427ff6997955f0ccb31f5edb6b0509ee30d0"
+    },
+    "临江近路.png": {
+      "width": 568,
+      "height": 320,
+      "sha256": "a249ec0621953b811bd10a042144096eb9a2ffe97cb6d8ed7ad7d46dfa80c2a6"
+    },
+    "渡口.png": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "f7b2c404d0e4e3cd73690cd4b91e0bc887dd1b615c381f723734ff2334bb0c77"
+    },
+    "第一夜.png": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "f4bc0286f173346785f2fb2ef087cbfeb3d66008b60407d7d870488215d2e920"
+    },
+    "第三夜陆师傅.png": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "66f2207e647b8388bdfe50fc99d5d4a9962351d0c45486c9e289674d40b01df2"
+    },
+    "第三夜云姨.png": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "d11675a8f9ca1deba5ba4ea480843b66d5fabf354fd7ef6327fef6fe5a55fae6"
+    },
+    "竖屏.png": {
+      "width": 780,
+      "height": 1688,
+      "sha256": "7693a55b27656ce1ae927e1e487ccc44d1ce82424d5843329408262f330bb65d"
+    },
+    "排班.png": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "f2fac283bc768ebf2d02f944d0fbc15447d4c3389566adc056912e2838047044"
+    },
+    "换船.png": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "740a7d601d2843a4e144ed55c2722c56798e9c9b180f4d23babcad7660df9b97"
+    },
+    "抵达.png": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "452beb63ce33b265b383688b86a1b3b4e8416df5cf27757ba33601af1e45639e"
+    },
+    "收灯.png": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "8bde9365efca782a0732eb1f1f2f7ea17d03f0454877a957f32c65d2349ce54f"
+    },
+    "雪港.png": {
+      "width": 1120,
+      "height": 630,
+      "sha256": "b39bce4cde45a8e28701fa9d31f6ac5fbbe9490fe0e2eac6a591fd54fc92f66f"
+    },
+    "票根.png": {
+      "width": 1560,
+      "height": 1790,
+      "sha256": "500c321c9328e80bd249e402e2216ab1e91ccb2926a9e7af856d4ccc51678b53"
+    },
+    "经典版.png": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "c3236f9a23a4a2c327ab325657f621014151333faabdf98256d2aadeba7bae9a"
+    }
+  }
+}

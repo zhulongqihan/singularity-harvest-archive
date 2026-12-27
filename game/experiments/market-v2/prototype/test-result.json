@@ -1,0 +1,42 @@
+{
+  "engine": "158.0.8127.18",
+  "canonical": {
+    "preview": {
+      "stars": 2,
+      "destination": "灯塔"
+    },
+    "actual": {
+      "stars": 2,
+      "destination": "灯塔"
+    },
+    "morning": {
+      "id": "lighthouse",
+      "before": "灯塔熄灭",
+      "after": "灯塔亮起"
+    },
+    "nextNight": {
+      "visible": true,
+      "cause": "旧浪亮在灯塔旁"
+    }
+  },
+  "snapshot": {
+    "objectiveStars": 2,
+    "previewStars": 2,
+    "arrival": true,
+    "morningChange": "灯塔亮起",
+    "nightTwoChange": ""
+  },
+  "errors": [],
+  "network": [],
+  "pointer": {
+    "snapshot": {
+      "objectiveStars": 2,
+      "previewStars": 2,
+      "arrival": true,
+      "morningChange": "灯塔亮起",
+      "nightTwoChange": ""
+    },
+    "errors": [],
+    "network": []
+  }
+}

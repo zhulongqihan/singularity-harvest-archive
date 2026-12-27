@@ -1,0 +1,26 @@
+.save-notice {
+  position: fixed; z-index: 10; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px; padding: 24px;
+  text-align: center; color: #edf3ee; background: rgba(6, 10, 16, .95);
+}
+.save-notice[hidden] { display: none }
+.save-notice strong, .save-panel strong { color: #f3ce93 }
+.save-notice span { max-width: 30em; font-size: 14px; line-height: 1.55 }
+.save-notice button, .save-panel button {
+  color: #def4f2; background: #142930; border: 1px solid #407274;
+  font: inherit; padding: 6px 12px; cursor: pointer;
+}
+.save-notice[data-state=memory] {
+  inset: auto 0 0; height: 26px; flex-direction: row; gap: 8px;
+  padding: 0 6px; font-size: 12px; pointer-events: none; border-top: 1px solid #324454;
+}
+.save-notice[data-state=memory] span { font-size: 12px }
+#app[data-save-state=memory] .atlas { bottom: 26px }
+#app[data-save-state=memory] .field-guide { bottom: max(28px, 2.4%) }
+#app[data-save-state=memory] :is(.report,.monument) { max-height: calc(100% - 56px) }
+#app[data-save-state=memory] .candidate-note { display: none }
+.save-panel .save-detail { width: 100%; margin: 2px 0; line-height: 1.5 }
+.save-panel { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 13px }
+.save-panel .copy-preview:not(:empty) { width: 100%; line-height: 1.65; color: #edd39f }
+.save-panel .copy-preview:empty { display: none }
+.copy-preview button { margin: 0 6px 6px 0 }

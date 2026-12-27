@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>临江四夜 · 奇点收割「末班渡」实录</title>
+<style>
+  :root {
+    --ink:#081b25;
+    --paper:#fff1d5;
+    --gold:#ffca83;
+    --jade:#9fe6d2;
+    --soft:#c1d4d4;
+    --quiet:#9fbabc;
+    --line:#34505a;
+    --song:"STSong","Songti SC","Noto Serif CJK SC","SimSun",serif;
+    color:var(--paper);
+    background:var(--ink);
+    font:16px/1.7 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+    scrollbar-color:#607e82 #081b25;
+    accent-color:var(--gold);
+  }
+  * { box-sizing:border-box }
+  body,figure,h1,h2,h3,p { margin:0 }
+  body {
+    padding:0 max(5vw,env(safe-area-inset-right)) 0 max(5vw,env(safe-area-inset-left));
+    background:radial-gradient(ellipse at 77% 15%,#113443 0,transparent 49%),var(--ink);
+  }
+  ::selection { color:var(--ink); background:var(--gold) }
+  button,a { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
+  button { padding:0; border:none; font:inherit; background:transparent; cursor:pointer }
+  a:focus-visible,button:focus-visible,video:focus-visible { outline:3px solid var(--jade); outline-offset:4px }
+  a,button { touch-action:manipulation }
+  a:hover,button:hover { color:var(--gold) }
+  svg { width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:1.6;
+    stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:middle }
+  .symbols { position:absolute; width:0; height:0 }
+  [hidden] { display:none!important }
+  .wrap { max-width:1420px; margin:auto }
+  header,.brand,.ways,.start,.pack,.fine,.section-head,.group,footer,.references,.back,.zoom,.image-nav {
+    display:flex; align-items:center;
+  }
+  header,.section-head,.fine,footer { justify-content:space-between }
+  header { padding-block:clamp(20px,3.8vh,42px); gap:18px }
+  .brand { font:700 clamp(21px,1.82vw,32px)/1.25 var(--song); letter-spacing:.09em; gap:.6em }
+  .brand svg { width:2.24em; height:1.55em; color:var(--gold) }
+  .brand span { font-size:.74em; color:var(--soft); letter-spacing:.12em }
+  .brand i { height:.85em; width:1px; background:#b7cdc976 }
+  .ways { gap:clamp(18px,2.4vw,40px) }
+  .pack,.start { min-height:44px; gap:.55em; white-space:nowrap }
+  .pack { color:var(--soft); font-size:.94rem }
+  .start {
+    min-height:46px; padding:.51em 1.24em; background:var(--gold); color:#241a10; border-radius:3px;
+    outline:1px solid #a56422; outline-offset:-4px; font-weight:700; letter-spacing:.06em;
+  }
+  .start:hover { background:#ffdda5; color:#231709 }
+  .layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(255px,23vw,342px);
+    align-items:center;
+    gap:clamp(28px,4vw,72px);
+  }
+  .screen,.still { position:relative; isolation:isolate }
+  video,.still img {
+    display:block; width:100%; aspect-ratio:16/9; background:#031219;
+    object-fit:contain; border-radius:3px;
+  }
+  .screen { box-shadow:0 20px 43px #04101788 }
+  .play {
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:clamp(52px,5.5vw,90px); aspect-ratio:1; display:grid; place-items:center;
+    border-radius:50%; color:var(--paper); background:#061924d9; border:1px solid #ffdb9c;
+  }
+  .play svg { width:38%; height:38%; margin-left:6%; fill:currentColor; stroke-width:1.2 }
+  .play:hover { background:var(--gold); color:var(--ink) }
+  .copy { min-width:0 }
+  h1,h2,h3 { font-family:var(--song); font-weight:700; line-height:1.3; text-wrap:balance }
+  h1 { font-size:clamp(33px,3.6vw,60px); letter-spacing:.09em }
+  h2 { font-size:clamp(23px,2vw,34px); letter-spacing:.09em }
+  h3 { font-size:clamp(26px,2.08vw,36px); letter-spacing:.06em }
+  .copy p {
+    color:var(--soft); margin-block:.72em 1.45em; line-height:1.85;
+    text-wrap:pretty; font-size:clamp(15px,1.16vw,19px)
+  }
+  .chapters,.choices { border-top:1px solid var(--line) }
+  .chapters button,.choices button {
+    width:100%; display:flex; min-height:46px; align-items:center; gap:1.08em;
+    text-align:left; padding:.66em .1em; border-bottom:1px solid var(--line);
+    font-size:clamp(14px,1.16vw,18px);
+  }
+  .chapters time,.count { font-variant-numeric:tabular-nums; color:var(--quiet); font-size:.88em; letter-spacing:.05em }
+  .chapters svg,.choices svg { margin-left:auto; width:1em; opacity:.47 }
+  .chapters [aria-current],.chapters [aria-current] time { color:var(--gold) }
+  .chapters [aria-current] svg,.choices [aria-pressed="true"] svg { opacity:1 }
+  .chapters [aria-current] svg { fill:currentColor }
+  .fine { gap:14px; margin-top:16px; color:var(--quiet); font-size:.86rem }
+  .fine a,.zoom,.back { gap:.44em; white-space:nowrap; min-height:38px; display:inline-flex; align-items:center }
+  .fine a { color:var(--soft) }
+  .fine a:hover { color:var(--gold) }
+  .problem { background:#142934; padding:10px 14px; font-size:.95rem; color:var(--paper) }
+  .problem a { color:var(--gold); text-decoration:underline; text-underline-offset:.22em }
+  .album { margin-top:clamp(44px,6.7vw,105px); scroll-margin-top:18px }
+  .section-head { border-bottom:1px solid var(--line); gap:12px; margin-bottom:clamp(22px,2.7vw,40px) }
+  .section-head h2 { padding-bottom:12px }
+  .group { gap:clamp(24px,3.1vw,54px); align-self:flex-end }
+  .group button {
+    color:var(--soft); border-bottom:2px solid transparent; padding:.62em .08em .95em;
+    font-size:clamp(15px,1.17vw,19px); margin-bottom:-1px;
+  }
+  .group button[aria-pressed="true"] { border-color:var(--gold); color:var(--gold) }
+  .group button:hover { color:var(--gold) }
+  .still a { display:block }
+  .still .fine { margin-top:7px }
+  .image-nav { gap:9px }
+  .image-nav button { min-width:39px; min-height:39px; color:var(--paper) }
+  .image-nav button:hover,.zoom:hover { color:var(--gold) }
+  .count { min-width:4.5em; text-align:center }
+  .choices button { gap:.8em; min-height:48px }
+  .choices button small { color:var(--quiet); font-size:.87em }
+  .choices button[aria-pressed="true"],.choices button[aria-pressed="true"] small { color:var(--jade) }
+  .choices b { font-weight:600 }
+  .choices svg { width:1.14em }
+  #detail { color:var(--paper); font-size:clamp(14px,1.08vw,17px); margin:1.2em 0 0 }
+  footer { margin-top:clamp(32px,5vw,84px); border-top:1px solid var(--line); padding:21px 0 44px; gap:16px; color:var(--quiet); font-size:.92em }
+  .references { flex-wrap:wrap; column-gap:clamp(18px,2.5vw,44px) }
+  .references a { line-height:2.7 }
+  .back { color:var(--gold) }
+  @media (max-width:1080px) {
+    body { padding-inline:4vw }
+    .layout { grid-template-columns:minmax(0,1fr) 232px; gap:26px }
+    .copy p { margin-block:.54em .83em; line-height:1.7 }
+    .chapters button,.choices button { padding:.48em 0; min-height:40px }
+    .fine { margin-top:7px }
+    .album { margin-top:40px }
+  }
+  @media (max-width:850px) {
+    body { padding-inline:5vw }
+    .layout { display:block }
+    .copy { margin-top:23px }
+    .copy p { font-size:16px }
+    h1 { font-size:32px }
+    .chapters button,.choices button { font-size:16px; min-height:46px }
+    .chapters { display:grid; grid-template-columns:1fr 1fr; column-gap:3vw }
+    .chapters button:last-child { grid-column:1/-1 }
+    .reference { column-gap:1em }
+    .album .copy { margin-top:13px }
+    .still img[data-tall] { height:min(68svh,700px); aspect-ratio:auto }
+    footer { align-items:flex-start }
+  }
+  @media (max-width:610px) {
+    body { padding-inline:max(16px,4.5vw) }
+    header { padding-block:15px 17px; gap:7px }
+    .brand { font-size:22px; gap:.3em }
+    .brand svg { width:1.84em }
+    .brand span,.brand i { display:none }
+    .ways { gap:14px }
+    .pack { font-size:14px; gap:.24em }
+    .start { font-size:15px; min-height:42px; padding:.43em .74em; gap:.3em }
+    .chapters { display:block }
+    .chapters button,.choices button { min-height:44px; font-size:15px }
+    h1 { font-size:29px }
+    .copy p { font-size:15px; margin:.55em 0 1.1em }
+    .section-head { flex-direction:column; align-items:flex-start; gap:9px; margin-bottom:17px }
+    .section-head h2 { padding:0 }
+    .group { width:100%; justify-content:space-between; gap:5px }
+    .group button { padding:.6em 0 .73em; font-size:15px }
+    .album { margin-top:30px }
+    .album .copy { margin-top:10px }
+    .album h3 { font-size:23px }
+    .still .fine { margin-top:2px }
+    footer { padding-top:14px; flex-wrap:wrap; gap:6px; padding-bottom:max(22px,env(safe-area-inset-bottom)) }
+    .references { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:0 14px }
+    .references a { font-size:14px }
+  }
+  @media (max-width:360px) {
+    .ways { gap:10px }
+    .pack svg,.start svg { display:none }
+    .start { padding-inline:.71em }
+    .group button { font-size:14px }
+    .brand { font-size:20px }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    button,a { transition:color .17s,background-color .17s,border-color .17s }
+    .still img.reveal { animation:expose .22s ease-out }
+    @keyframes expose { from { opacity:.7; filter:brightness(.78) } to { opacity:1; filter:none } }
+  }
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" class="symbols">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4 9 15M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="triangle" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9Z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 56 38">
+        <circle cx="28" cy="19" r="12"/>
+        <path d="M14 18C7 21 3 23 3 24c0 3 13 1 26-2s25-7 24-9c0-1-5-1-11 0M6 30c9 0 27-3 37-8"/>
+        <path d="M43 4v6m-3-3h6" stroke-width="1.3"/>
+      </svg>
+      <span>奇点收割</span><i></i>末班渡
+    </div>
+    <nav class="ways" aria-label="游玩与下载">
+      <a class="pack" href="../../release/奇点收割-末班渡-离线版.zip" download>
+        <svg aria-hidden="true"><use href="#download"/></svg>离线包
+      </a>
+      <a class="start" href="../../release/index.html">进入游戏<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="layout" aria-labelledby="film-title">
+      <div>
+        <div class="screen">
+          <video id="film" controls playsinline preload="metadata" poster="evidence/渡口.png"
+            src="evidence/临江四夜.mp4" aria-label="临江四夜，68 秒游戏实录"></video>
+          <button id="play" class="play" aria-label="播放临江四夜实录">
+            <svg aria-hidden="true"><use href="#triangle"/></svg>
+          </button>
+        </div>
+        <p class="problem" id="problem" hidden>此浏览器无法播放。<a href="evidence/临江四夜.mp4" download>下载短片后用播放器打开</a></p>
+      </div>
+      <div class="copy">
+        <h1 id="film-title">临江四夜</h1>
+        <p>守灯人想赶上第一声锣。明早只能留两班船，你会停掉哪一班？</p>
+        <div class="chapters" aria-label="从选定片段开始播放" role="group">
+          <button data-time="0" aria-current="true"><time>00:00</time>从厂门去灯塔</button>
+          <button data-time="11"><time>00:11</time>绕到夜校</button>
+          <button data-time="20.567"><time>00:20</time>同一笔，换个船工</button>
+          <button data-time="33.3"><time>00:33</time>守灯人在等船</button>
+          <button data-time="44.067"><time>00:44</time>停哪一班</button>
+        </div>
+        <div class="fine">
+          <span>实机短片 · 68 秒</span>
+          <a href="evidence/临江四夜.mp4" target="_blank" rel="noopener">打开视频<svg aria-hidden="true"><use href="#open"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="album" id="gallery" aria-labelledby="still-title">
+      <div class="section-head">
+        <h2 id="still-title">游戏截图</h2>
+        <div class="group" role="group" aria-label="截图主题">
+          <button data-group="0" aria-pressed="true">两位船工</button>
+          <button data-group="1" aria-pressed="false">排班取舍</button>
+          <button data-group="2" aria-pressed="false">另找近路</button>
+          <button data-group="3" aria-pressed="false">沿岸拾影</button>
+        </div>
+      </div>
+      <div class="layout">
+        <figure class="still">
+          <a id="enlarge" href="evidence/第三夜陆师傅.png" target="_blank" rel="noopener" title="打开原图">
+            <img id="image" src="evidence/第三夜陆师傅.png" alt="第三夜，陆师傅的金线从厂门直抵灯塔">
+          </a>
+          <figcaption class="fine">
+            <a class="zoom" href="evidence/第三夜陆师傅.png" id="original" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#open"/></svg>查看原图
+            </a>
+            <div class="image-nav">
+              <button id="previous" aria-label="上一张截图"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+              <span id="index" class="count">01 / 14</span>
+              <button id="next" aria-label="下一张截图"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="copy">
+          <h3 id="story">同一笔，两条船</h3>
+          <p id="lead"></p>
+          <div class="choices" role="group" aria-label="切换截图"></div>
+          <p id="detail" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <nav class="references" aria-label="延伸阅读">
+      <a href="游玩说明.md">游玩说明</a>
+      <a href="验收.md">实机验收记录</a>
+      <a href="../2026-review/阅读报告.html">原型与审阅合集</a>
+      <a href="../market-research/最终研究报告.md">20 款游戏调研</a>
+    </nav>
+    <a href="#top" class="back">回到渡口<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m-6 6 6-6 6 6"/></svg></a>
+  </footer>
+</div>
+<script>
+  const $ = id => document.getElementById(id);
+  const film = $('film');
+  const segments = [...document.querySelectorAll('[data-time]')];
+  const mark = () => {
+    const active = segments.filter(b => +b.dataset.time <= film.currentTime + .01).pop();
+    for (const b of segments) {
+      if (b === active) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    }
+  };
+  const unavailable = () => {
+    $('play').hidden = true;
+    $('problem').hidden = false;
+  };
+  async function play(time) {
+    if (film.error) return unavailable();
+    try {
+      if (time != null) film.currentTime = time;
+      await film.play();
+    } catch (err) {
+      if (err.name !== 'AbortError') unavailable();
+    }
+  }
+  for (const button of segments) {
+    button.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><use href="#triangle"/></svg>');
+    button.addEventListener('click', () => {
+      play(+button.dataset.time);
+      if (film.getBoundingClientRect().top < 0) film.scrollIntoView({block:'start'});
+    });
+  }
+  $('play').addEventListener('click', () => play());
+  film.addEventListener('timeupdate', mark);
+  film.addEventListener('play', () => { $('play').hidden = true; });
+  film.addEventListener('ended', () => { $('play').hidden = false; });
+  film.addEventListener('error', unavailable);
+  if (film.error) unavailable();
+
+  const albums = [
+    {
+      title:'同一笔，两条船',
+      intro:'这组截图里，第二夜走了澡堂线。第三夜从厂门划过菜场，拐到戏台，最后指向灯塔。',
+      images:[
+        ['第三夜陆师傅','陆师傅','直航 · 3 颗星','陆师傅朝松手处直航。金线掠过澡堂和菜场，直抵灯塔。'],
+        ['第三夜云姨','云姨','转弯 · 4 颗星','同一笔交给云姨，青线跟着手势转了个弯，船在戏台靠岸。']
+      ]
+    },
+    {
+      title:'这一班给谁开？',
+      intro:'两班旧船都到灯塔。添一班菜场到戏台的船，守灯人就能换船去看戏。',
+      images:[
+        ['排班','停哪一班','两种代价','停夜校线，老师和菜贩失去直达船。停澡堂线，厂长和周师傅失去直达船。'],
+        ['换船','菜场换船','灯留在岸上','短片里留下了夜校线。守灯人在菜场换船，把灯留在岸上。'],
+        ['抵达','赶上开场','戏台','「赶上了。第一声锣刚响。」'],
+        ['收灯','天亮了','临江','守灯人的灯留在菜场。再开一夜，轮到别人等船。']
+      ]
+    },
+    {
+      title:'都能直达，还绕远吗？',
+      intro:'六个人都有直达船，就可以收灯了。想再开一趟，也可以帮人少绕点路。',
+      images:[
+        ['临江近路','临江 · 周师傅','3.5 秒 → 1.8 秒','从澡堂直开菜场，周师傅在船上少坐约 1.7 秒。换下哪一班，都会有人失去直达船。'],
+        ['雪港近路','雪港 · 守灯人','6.9 秒 → 4.9 秒','保留经过六岸的那班船，守灯人坐船能省约 2 秒，另外五位乘客照样直达。'],
+        ['雪港','雪港的早船','另一条河','两条河各有一张班表。雪港的早船从厂门出发，经过澡堂，周师傅就能坐到菜场。']
+      ]
+    },
+    {
+      title:'从渡口到票根',
+      intro:'看看第一夜从哪里起笔，也看看靠岸之后能带走什么。',
+      images:[
+        ['渡口','渡口','临江','陆师傅在江边等着开夜船。'],
+        ['第一夜','第一次松手','点亮灯塔','按住厂门的船，划过两颗蓝星，到灯塔松手。'],
+        ['竖屏','第三个清晨','竖屏画面','手机竖着拿，也能看清同一笔换个船工会在哪里停靠。'],
+        ['票根','早班票根','游戏内导出','收灯时可以把这条河的航图和乘客留成一张票根。'],
+        ['经典版','经典版','深空星场','回到渡口，选「经典版」就能进入原作的星场。']
+      ]
+    }
+  ];
+  const pages = albums.flatMap((group, n) => group.images.map(image => ({ image, n })));
+  const groups = [...document.querySelectorAll('[data-group]')];
+  const choices = document.querySelector('.choices');
+  const currentImage = $('image');
+  let selected = -1;
+  function openPage(number) {
+    const page = (number + pages.length) % pages.length;
+    const { image, n } = pages[page];
+    if (pages[selected]?.n !== n) {
+      const group = albums[n];
+      $('story').textContent = group.title;
+      $('lead').textContent = group.intro;
+      groups.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+      choices.replaceChildren();
+      for (const [i, v] of pages.entries()) {
+        if (v.n !== n) continue;
+        const b = document.createElement('button');
+        b.innerHTML = '<b>' + v.image[1] + '</b><small>' + v.image[2] +
+          '</small><svg aria-hidden="true"><use href="#arrow"/></svg>';
+        b.dataset.page = i;
+        b.addEventListener('click', () => openPage(i));
+        choices.append(b);
+      }
+    }
+    selected = page;
+    const [file, title, , detail] = image;
+    const url = 'evidence/' + file + '.png';
+    $('enlarge').href = $('original').href = url;
+    currentImage.alt = title + '。' + detail;
+    currentImage.toggleAttribute('data-tall', ['雪港近路','竖屏','票根'].includes(file));
+    currentImage.classList.toggle('reveal', file !== '第三夜陆师傅');
+    currentImage.src = url;
+    $('detail').textContent = detail;
+    $('index').textContent = String(page + 1).padStart(2, '0') + ' / ' + pages.length;
+    for (const b of choices.children) b.setAttribute('aria-pressed', String(+b.dataset.page === page));
+  }
+  groups.forEach((b, n) => b.addEventListener('click', () => openPage(pages.findIndex(p => p.n === n))));
+  $('previous').addEventListener('click', () => openPage(selected - 1));
+  $('next').addEventListener('click', () => openPage(selected + 1));
+  openPage(0);
+</script>
+</body>
+</html>

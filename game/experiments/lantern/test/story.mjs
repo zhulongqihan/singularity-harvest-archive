@@ -1,0 +1,110 @@
+// A single unbroken playthrough. No clock overrides, local storage seeding,
+// debug hooks or imported route calculators.
+import assert from 'node:assert/strict';
+import {suite, action, straight, school, theatre, tripKey, bookKey} from './browser.mjs';
+
+await suite('story','chromium',async test=>{
+  await test('keeper',async({page,load,click,phase,q,show,read,drag,record,snap})=>{
+    const words=async sel=>(await q(sel).innerText()).replace(/\s+/g,'');
+    const context=async()=>JSON.parse(await read(bookKey));
+    await load();
+    await click('prologue');
+    for(const [i,line] of [straight,school,theatre].entries()){
+      await phase(i+1,'ready');
+      if(i===1)await snap('old-boat');
+      await drag(line,true);
+      await phase(i+1,'draw');
+      if(i===2)await snap('choose');
+      await page.mouse.up();
+      await phase(i+1,'dawn');
+      if(i!==0){await page.waitForTimeout(900);await snap('morning-'+(i+1));}
+      await click('advance');
+    }
+    await show('#game');
+    const first=JSON.parse(await read(tripKey));
+    assert.ok(first.finished);
+    assert.deepEqual(first.runs.map(r=>r.line.ids),[[1,2,3],[4,2,3],[1,2,3]]);
+    const start=(await context()).river.now;
+    assert.deepEqual(start.lines,first.runs.slice(1).map(r=>r.line));
+    await snap('ready');
+    record.request=await words('#request-person');
+    record.guidance=await words('#tip');
+    assert.match(record.request,/守灯人.*灯塔.*戏台/);
+    assert.match(record.guidance,/菜场.*戏台/);
+    await click('requests');
+    await show('#dialog .request-list');
+    await snap('waiting');
+    await click('follow.3');
+    await click('origin');
+    await click('depart.2');
+    assert.equal((await context()).river.now.home,2);
+    const before=await read(bookKey);
+    await drag([[720,395]],true,'#game');
+    await page.waitForFunction(()=>document.getElementById('request-line')?.textContent.includes('松手可换船'),null,{timeout:3800});
+    assert.match(await words('#tip'),/戏台/);
+    await snap('release');
+    await page.mouse.up();
+    await show('#wrap:enabled');
+    assert.equal(await read(bookKey),before);
+    await click('wrap');
+    await show('#peek');
+    record.beforeChoosing=await q('#slots .slot').allInnerTexts();
+    assert.match(record.beforeChoosing[0].replace(/\s+/g,''),/经夜校.*老师没船/);
+    assert.match(record.beforeChoosing[1].replace(/\s+/g,''),/经澡堂.*周师傅没船/);
+    await snap('two-choices');
+    record.choices=[];
+    for(const n of [0,1]){
+      await click('slot.'+n);
+      await click('compare');
+      const info=await q('#dialog .option').allInnerTexts();
+      record.choices.push(info);
+      const label=s=>info.find(t=>t.includes(s))?.replace(/\s+/g,'');
+      assert.match(label('守灯人'),/没船→在菜场换船/);
+      assert.match(label(n===0?'老师':'周师傅'),/直达→没船/);
+      assert.match(label(n===0?'周师傅':'老师'),/直达→直达/);
+      await snap('loss-'+n);
+      await q('#dialog header [data-a="close"]').click();
+    }
+    await click('watchPassenger');
+    assert.match(await words('#guest'),/守灯人/);
+    await page.keyboard.down('Space');
+    await page.waitForFunction(()=>document.getElementById('time-word').innerText==='明早预演');
+    await page.waitForTimeout(550);
+    await snap('preview');
+    await page.keyboard.up('Space');
+    assert.equal(await read(bookKey),before);
+    await click('install');
+    await show('#saved-lines');
+    const installed=(await context()).river;
+    assert.equal(installed.now.night,4);
+    assert.deepEqual(installed.now.lines[0],start.lines[0]);
+    assert.equal(installed.now.lines[1].origin,2);
+    assert.deepEqual(installed.now.lines[1].ids,[5]);
+    await page.waitForFunction(()=>document.getElementById('beat-label').innerText==='菜场换船',null,{timeout:12000});
+    await snap('changing');
+    await page.waitForFunction(()=>document.getElementById('beat-label').innerText==='已到戏台',null,{timeout:12000});
+    record.arrival=await words('#saying');
+    assert.match(record.arrival,/第一声锣/);
+    await snap('show');
+    await click('ending');
+    await show('#ending');
+    record.ending=await words('#ending .credits p');
+    assert.match(record.ending,/灯还挂在菜场/);
+    await snap('sunrise');
+    await page.reload();
+    await click('morning');
+    await show('#saved-lines');
+    assert.deepEqual((await context()).river.now.lines,installed.now.lines);
+    await click('start');
+    await show('#game');
+    await snap('fifth');
+    record.fifth=await words('#request-person');
+    assert.doesNotMatch(record.fifth,/守灯人/);
+    await click('home');
+    await show(action('morning'));
+    await click('morning');
+    await click('undo');
+    assert.deepEqual((await context()).river.now,JSON.parse(before).river.now);
+    record.undo=true;
+  });
+});

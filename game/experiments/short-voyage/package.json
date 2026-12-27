@@ -1,0 +1,14 @@
+{
+  "name": "singularity-short-voyage",
+  "version": "1.1.0-short.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "node ../../node_modules/typescript/bin/tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "playtest": "node scripts/playtest.mjs",
+    "layout": "node scripts/layout.mjs",
+    "compare": "node scripts/compare.mjs"
+  }
+}

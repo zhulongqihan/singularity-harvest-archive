@@ -1,0 +1,92 @@
+#home{background:#071b27;--s:min(1vw,1.78vh);--edge:clamp(30px,7.4vw,15vh)}
+.panorama,.panorama img,.mist,#snowfall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.panorama img{object-fit:cover;object-position:67% 29%}
+#home[data-role="1"] #lu,#home:not([data-role="1"]) #yun{visibility:hidden}
+.mist{background:linear-gradient(90deg,#03132088,transparent 55%),linear-gradient(0deg,#041520dd,transparent 21%)}
+#snowfall{overflow:hidden;contain:paint}
+#snowfall i{position:absolute;left:var(--x);width:var(--d);height:var(--d);opacity:var(--a);background:#ceedff;animation:snow var(--v) linear var(--delay) infinite;border-radius:50%}
+@keyframes snow{from{transform:translate3d(3vw,-4vh,0)}to{transform:translate3d(-7vw,105vh,0)}}
+#home.river #snowfall i{background:#ffd69d;animation-name:firefly}
+@keyframes firefly{0%,100%{transform:translate3d(-3vw,92vh,0);opacity:0}40%{opacity:var(--a)}90%{transform:translate3d(2vw,26vh,0);opacity:0}}
+.still #snowfall{display:none}
+.port-link{position:absolute;left:max(4vw,var(--l));top:max(3.4vh,var(--t));min-height:44px;color:var(--paper);font-size:clamp(16px,calc(var(--s)*1.54),29px);letter-spacing:.17em;gap:.52em;text-shadow:0 1px 7px #061421}
+.port-link .i:first-child{color:var(--gold)}
+.port-link .i-down{width:.87em}
+.cover-type{position:absolute;left:var(--edge);width:min(40vw,75vh);top:49.5%;transform:translateY(-50%)}
+.cycle{display:flex;align-items:center;gap:.6em;color:#ffd28c;font:600 clamp(14px,calc(var(--s)*1.45),32px)/1.5 var(--song);letter-spacing:.42em;white-space:nowrap;margin-left:.13em}
+.cycle i{width:3.4em;height:1px;background:linear-gradient(90deg,#ffa73d,transparent);position:relative}
+.cycle i:before{position:absolute;content:"";width:5px;height:5px;background:var(--gold);left:-2px;top:-2px;transform:rotate(45deg)}
+h1{font-size:0;margin:calc(1.22 * var(--s)) 0 0 calc(-.85 * var(--s));width:calc(35 * var(--s));min-width:208px;filter:drop-shadow(0 3px 17px #06131bd4)}
+h1 img{width:100%;height:auto}
+.story{font:500 clamp(16px,calc(1.7 * var(--s)),34px)/1.6 var(--song);letter-spacing:.07em;color:#fff0cf;margin:calc(2 * var(--s)) 0 calc(3.55 * var(--s));text-shadow:0 2px 7px #010b10}
+.home-actions{display:flex;align-items:center;gap:clamp(12px,calc(1.8 * var(--s)),36px)}
+.board{min-height:48px;min-width:145px;height:calc(5.0 * var(--s));padding:0 1.37em;gap:1.25em;font:700 clamp(20px,calc(1.97 * var(--s)),44px) var(--song);letter-spacing:.13em;color:#fff5db;background:linear-gradient(102deg,#a12d12,#bf4020 63%,#9e2e15);box-shadow:0 5px 26px #040b0f5e,0 0 0 1px #fc995b7d;position:relative;isolation:isolate;border-radius:3px}
+.board:after{content:"";position:absolute;inset:4px;border:1px solid #ffbd7e9c;clip-path:polygon(0 5%,2% 5%,2% 0,98% 0,98% 5%,100% 5%,100% 95%,98% 95%,98% 100%,2% 100%,2% 95%,0 95%);pointer-events:none}
+.board .i{width:1.22em;stroke-width:1.5;transition:transform .3s var(--e)}
+.dawn-link,.dock-links button{color:#f4e3c9;font-size:clamp(15px,calc(1.42 * var(--s)),28px)}
+.dawn-link{font-weight:600;padding:.6em 0}
+.dawn-link .i,.dock-links .i{color:#fbd099}
+.dock-links{position:absolute;left:var(--edge);bottom:max(5.6vh,var(--b));display:flex;align-items:center;gap:clamp(19px,calc(var(--s) * 2.7),56px)}
+.dock-links button{font-size:clamp(15px,calc(1.3 * var(--s)),25px);letter-spacing:.08em;text-shadow:0 2px 4px #021524}
+.nameplate{position:absolute;bottom:max(5.5vh,var(--b));right:max(4.8vw,var(--r));display:flex;text-align:right;gap:1.25em;text-shadow:0 2px 8px #0d0907;font-size:clamp(15px,calc(1.32 * var(--s)),30px)}
+.nameplate strong,.nameplate small{display:block}
+.nameplate strong{font:700 1.55em/1.25 var(--song);letter-spacing:.1em}
+.nameplate small{font-size:.9em;color:#ffdfa6;letter-spacing:.115em;margin-top:.37em}
+.nameplate .i{width:2.55em;height:2.55em;border:1px solid #ffddaa99;padding:.57em;background:#14181ac9;border-radius:50%;color:#ffe09f;transition:background-color .23s}
+@media(hover:hover){
+ .board:hover:not(:disabled){color:#fffde9;filter:brightness(1.18)}
+ .board:hover .i{transform:translateX(4px)}
+ .nameplate:hover .i{background:#9b3a1c}
+}
+@media(min-aspect-ratio: 21/10){
+ .panorama img{object-position:70% 27%}
+ .cover-type{left:11vw}
+ .dock-links{left:11vw}
+}
+@media(max-aspect-ratio: 6/5){
+ .panorama img{object-position:68% 50%}
+ .cover-type{width:49vw}
+ .mist{background:linear-gradient(90deg,#031320b8,transparent 63%),linear-gradient(0deg,#041520dd,transparent 27%)}
+ h1{width:42vw}
+ .story{font-size:clamp(15px,2.08vw,24px);margin:2.7vw 0 5vw}
+}
+@media(max-aspect-ratio: 9/10){
+ #home{--edge:8vw;--s:min(1.7vw,.97vh)}
+ .panorama{height:66%}
+ .panorama img{object-position:86% 42%}
+ .mist{background:linear-gradient(0deg,#071b27 0%,#071b27 35%,#071b279c 48%,transparent 64%),linear-gradient(180deg,#08172778,transparent 15%)}
+ .cover-type{top:53%;transform:none;width:86vw}
+ .cycle{font-size:clamp(13px,3.3vw,19px)}
+ h1{width:min(57vw,32vh);margin:1.15vh 0 0 -1.5vw;min-width:135px}
+ .story{margin:1.55vh 0 2.6vh;font-size:clamp(16px,min(4.4vw,2.3vh),23px)}
+ .nameplate{bottom:auto;top:43%;right:6.6vw;font-size:clamp(14px,3.5vw,22px);gap:.85em}
+ .nameplate strong{font-size:1.45em}
+ .nameplate .i{width:42px;height:42px;padding:10px}
+ .port-link{top:var(--t);left:6vw}
+ .dock-links{bottom:max(2.5vh,var(--b));gap:7vw}
+ .dock-links button,.dawn-link{font-size:clamp(15px,3.8vw,21px)}
+ .home-actions{gap:6.35vw}
+ .board{min-width:40vw;min-height:clamp(46px,6.55vh,72px);font-size:clamp(19px,5.3vw,30px);gap:.9em}
+}
+@media(max-aspect-ratio:9/10) and (max-height:685px){
+ .cover-type{top:48%}
+ .nameplate{top:37%}
+ .story{margin:1vh 0 2vh}
+ .dock-links{bottom:var(--b)}
+ h1{width:29vh}
+}
+@media(max-height:515px) and (orientation:landscape){
+ #home{--edge:max(var(--l),6vw)}
+ .cover-type{top:47%}
+ .port-link{min-height:36px;top:max(env(safe-area-inset-top),7px);font-size:14px;left:var(--edge)}
+ .cycle{display:none}
+ h1{min-width:0;width:29vw;max-width:56vh}
+ .story{margin:2vh 0 4vh;font-size:clamp(13px,3.7vh,17px)}
+ .dock-links,.nameplate{bottom:max(2vh,env(safe-area-inset-bottom))}
+ .nameplate{gap:.7em;font-size:13px}
+ .nameplate strong{font-size:1.3em}
+ .nameplate small{margin-top:.12em}
+ .board{font-size:18px;height:43px;min-height:42px;min-width:116px;padding:0 1.1em;gap:.8em}
+ .dock-links button,.dawn-link{font-size:14px}
+ .home-actions{gap:16px}
+}

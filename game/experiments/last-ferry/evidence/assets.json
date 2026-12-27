@@ -1,0 +1,299 @@
+{
+  "engine": "158.0.8127.18",
+  "htmlSha256": "90382cf6cfb151763b93aa3dea148a6b6b9ae2c9d1299b91ef7abf941440ead5",
+  "method": "Asset bytes equal embedded data. Traced drawImage calls, source tile canvases and visible CSS or img references in the offline game. Observation only.",
+  "used": 14,
+  "rows": [
+    {
+      "name": "lu",
+      "webpBytes": 417894,
+      "sha256": "c8b19dbf1ee11d3afc50c485fc80867734c89bd2598e311112059713e2c959b6",
+      "original": "exec-4c7b9ce5-a9ed-4042-ae30-eb43db6907f0.png",
+      "originalBytes": 2538700,
+      "sourceDimensions": [
+        1672,
+        941
+      ],
+      "originalSha256": "53a7011e309db25d3d825d5e286742ddaef25c460963d52d0f8cb7b04213bca5"
+    },
+    {
+      "name": "piers",
+      "webpBytes": 503196,
+      "sha256": "3aa6b58f0d666f5787865696d72310753689c08862385e2516ff10f050e65cf4",
+      "original": "exec-960db978-2783-4dbc-9631-6697261f49b3.png",
+      "originalBytes": 2539071,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "originalSha256": "e3cff2a04ad83dff94e2f25074bcc27fdf7b96395311d56d111193b64791c279"
+    },
+    {
+      "name": "cast",
+      "webpBytes": 556274,
+      "sha256": "1851bdeef051d932e49ba48477876137e9f6c87c6429c1f6d25350ef2cb8c8a3",
+      "original": "exec-a21d11a3-8a73-4c5d-89d5-873c54c726ec.png",
+      "originalBytes": 3055124,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "originalSha256": "5d5c2313595333c1b4ca1d21187bc52fb9cdaec293ed4ca7e57d98e6954b0a74"
+    },
+    {
+      "name": "yun",
+      "webpBytes": 421514,
+      "sha256": "e6498135f4006fb990ae4724868e31c2ad5bdce74607f30818c6ff8ee503b68a",
+      "original": "exec-a2ec52e1-f28c-40b7-a884-ebb7050372de.png",
+      "originalBytes": 2486125,
+      "sourceDimensions": [
+        1672,
+        941
+      ],
+      "originalSha256": "b8aa9b4ce073a0ab71ee7c8a2f8e7b37b493b91a6e5a51eadaccd001736410ca"
+    },
+    {
+      "name": "logo",
+      "webpBytes": 347606,
+      "sha256": "6d3c0420ef62e85345a0aa7aa92e9a1588236eea59dc55445179a44cddd8b270",
+      "original": "exec-b66cc9cf-910c-4ea2-a87a-6141c9a3fc07.png",
+      "originalBytes": 1032411,
+      "sourceDimensions": [
+        2061,
+        763
+      ],
+      "originalSha256": "a3ce25c40fcd861c818661bb3c9db3a80bf7081f191ed55656df9c342184b66f"
+    },
+    {
+      "name": "fleet",
+      "webpBytes": 416192,
+      "sha256": "63fed1cc36cb0816e75256292d94e63aec8a3a609160cd940bd6448e5c7b0161",
+      "original": "exec-eeb1fcd3-5a8d-4d4a-9be2-f56692beeefb.png",
+      "originalBytes": 2018768,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "originalSha256": "453160a4d3dbb352938c884a970265d3b9044779663f0a81328ecf28e6abccc6"
+    },
+    {
+      "name": "night",
+      "webpBytes": 134280,
+      "sha256": "a6a593202624e20ffc2613dc759c0d31e5024175c761750870dcf888aaf6de4c",
+      "original": "exec-07951f9c-6611-4729-ba31-a79a5678740a.png",
+      "originalBytes": 1951529,
+      "sourceDimensions": [
+        1672,
+        941
+      ],
+      "originalSha256": "1ebef13fd9a784ae16a993cf79d06f760cbdfdb762f06c713b10571e1814707e"
+    },
+    {
+      "name": "day",
+      "webpBytes": 127956,
+      "sha256": "9f0ae5cb8b0910b09a3a56a20a6945da44cd8f565ab6af9622168abcc4b8a207",
+      "original": "exec-555d1bbd-4fe7-4b46-a389-d374fa65438b.png",
+      "originalBytes": 1886205,
+      "sourceDimensions": [
+        1672,
+        941
+      ],
+      "originalSha256": "3ef791900875b9bd9067c3caba359110900696ae33b98d77ed236e761f8b0fa1"
+    },
+    {
+      "name": "keeper",
+      "webpBytes": 562158,
+      "sha256": "88df5b55529fcd0935634cbc68548c3a15a59168e5b53ec7b719415159bcade4",
+      "original": "exec-30c6bb5a-c7ba-47bb-95a5-9eb7260d52da.png",
+      "originalBytes": 3110942,
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "d4d7cc102468a2f2d718820140109d95008e4dba2e90e3a62f0dd58de5f9e8f3"
+    },
+    {
+      "name": "vessels",
+      "webpBytes": 474548,
+      "sha256": "7ba654251ae4ffbd49c8cd768ffd7f926e12827be893b07e685adb387dddbb1f",
+      "original": "exec-aa76485a-288f-43c1-9eef-a1e62ed49336.png",
+      "originalBytes": 1469632,
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "fe678be647c647f262e1405ca85a0f644cf8459d35e28f1c7b54b5533a03637e"
+    },
+    {
+      "name": "zhou",
+      "webpBytes": 615856,
+      "sha256": "107a604ef78fcecd24e31a426b2926d2556c40d76ba5bb23d03aad2963da77b5",
+      "original": "exec-796967a4-09ab-43dd-8be0-b2ab97b74f27.png",
+      "originalBytes": 3261655,
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "79af45efb1605c6e0985f3bf6a570b671144fa2dbd456593cca8608aa3a0920c"
+    },
+    {
+      "name": "town",
+      "webpBytes": 723776,
+      "sha256": "4badfcaa7c5bbe1623f853a1f95e50dd02fdcfaae1c9a44e68b621d57aae560c",
+      "original": "exec-3277fea8-a2de-4d0a-b41a-60d0ab7a28b3.png",
+      "originalBytes": 3505203,
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "originalSha256": "8907286e9329bbb45e7374b9bb444c35f29acb017dadec182a141f90c35d7d15"
+    },
+    {
+      "name": "finish",
+      "webpBytes": 474258,
+      "sha256": "a1ea0e73c568a8a85cf11ea4d5cd6c8dffe008a5f252b1a93f1fee51bf1bdb9e",
+      "original": "exec-355cb2d0-dcc2-42b6-abec-90e88cc78a55.png",
+      "originalBytes": 2587142,
+      "sourceDimensions": [
+        1672,
+        941
+      ],
+      "originalSha256": "9829710e0e4c042253b6a1326488a6c75dbd631d0a80b1c8a3dd555f716e42ca"
+    },
+    {
+      "name": "waiting",
+      "webpBytes": 551616,
+      "sha256": "f3036e5d8ec5eb178ea4536a89cd043a06724a5beb473c3e48e9c1f36b819ce2",
+      "original": "exec-8cb5f7fa-d2a9-4751-91ca-eb3b34733e37.png",
+      "originalBytes": 3081491,
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "5520fb03532c5aba849f3ac170267c07c138fec7e555c02a7f9f372f8aa896de"
+    }
+  ],
+  "observation": {
+    "start": {
+      "scene": "home",
+      "onCanvas": [],
+      "style": {
+        "#lu": "lu",
+        "#logotype": "logo"
+      }
+    },
+    "relief": {
+      "scene": "home",
+      "onCanvas": [],
+      "style": {
+        "#yun": "yun"
+      }
+    },
+    "ready": {
+      "scene": "crossing",
+      "onCanvas": [
+        "fleet",
+        "night",
+        "piers",
+        "vessels"
+      ],
+      "style": {
+        ".who .portrait": "yun"
+      }
+    },
+    "hold": {
+      "scene": "crossing",
+      "onCanvas": [
+        "fleet",
+        "night",
+        "piers",
+        "vessels"
+      ],
+      "style": {
+        ".who .portrait": "lu"
+      }
+    },
+    "moving": {
+      "scene": "crossing",
+      "onCanvas": [
+        "fleet",
+        "night",
+        "piers",
+        "vessels"
+      ],
+      "style": {
+        ".who .portrait": "lu"
+      }
+    },
+    "basin": {
+      "scene": "crossing",
+      "onCanvas": [
+        "fleet",
+        "night",
+        "piers",
+        "vessels"
+      ],
+      "style": {
+        "#cut": "zhou",
+        ".who .portrait": "lu"
+      }
+    },
+    "dawn": {
+      "scene": "morning",
+      "onCanvas": [
+        "cast",
+        "day",
+        "fleet",
+        "piers",
+        "vessels"
+      ],
+      "style": {
+        "#scene": "zhou"
+      }
+    },
+    "closedPier": {
+      "scene": "morning",
+      "onCanvas": [
+        "cast",
+        "day",
+        "fleet",
+        "piers"
+      ],
+      "style": {
+        "#scene": "waiting"
+      }
+    },
+    "commute": {
+      "scene": "morning",
+      "onCanvas": [
+        "cast",
+        "day",
+        "fleet",
+        "piers",
+        "vessels"
+      ],
+      "style": {
+        "#scene": "town"
+      }
+    },
+    "keeper": {
+      "scene": "morning",
+      "onCanvas": [
+        "cast",
+        "day",
+        "fleet",
+        "piers"
+      ],
+      "style": {
+        "#scene": "keeper"
+      }
+    },
+    "finish": {
+      "scene": "ending",
+      "onCanvas": [],
+      "style": {
+        ".sunup": "finish"
+      }
+    }
+  }
+}

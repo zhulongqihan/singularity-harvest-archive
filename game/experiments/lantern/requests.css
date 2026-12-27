@@ -1,0 +1,101 @@
+/* Leave the return button visible below all six rows on a 720p display. */
+@media (max-height: 785px) {
+  #stage[data-scene=morning] #dialog .sheet { padding-bottom: 17px }
+  #stage[data-scene=morning] #dialog .sheet > header { margin-bottom: 10px; padding-block: 11px 8px }
+  #stage[data-scene=morning] #dialog .sheet h3 { margin-top: 10px }
+  #stage[data-scene=morning] #dialog .sheet p { margin-bottom: 10px }
+  #stage[data-scene=morning] #dialog .option { padding-block: .32em }
+  #stage[data-scene=morning] #dialog .endrow { margin-top: 13px }
+}
+
+/* Put the passenger in the same strip as the departure controls. The canvas
+   and its pointer coordinates stay put when the captain takes the helm. */
+.night-bottom.with-request {
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 3.8fr) minmax(max-content, 1fr);
+  column-gap: .72em;
+}
+.request-person {
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  gap: .58em;
+  line-height: 1.32;
+  letter-spacing: .015em;
+  text-align: left;
+  white-space: nowrap;
+}
+.request-person .face { width: 2.45em }
+.request-person b { color: var(--gold); font-size: 1.04em }
+.request-person b .i { margin-inline-start: .46em; width: 1em; vertical-align: middle }
+.request-person small {
+  display: block;
+  color: var(--paper);
+  margin-top: .1em;
+  font-size: max(12px, .9em);
+  font-weight: 500;
+}
+.request-person .mint { color: var(--jade) }
+.with-request:not(.no-guidance) .request-change {
+  color: #ffdb92;
+  border-color: #ffc978;
+  background: #543620e0;
+}
+.night-top .request-change .i-swap { color: var(--jade) }
+.request-list .option b { font-size: .97em }
+.request-list .option small { color: #c6dfde; font-size: .87em }
+.request-list .option i { white-space: nowrap }
+@media (orientation: landscape) {
+  .with-request.no-guidance { grid-template-columns: 1fr auto 1fr }
+}
+@media (orientation: portrait) {
+  .night-bottom.with-request { grid-template-columns: 1fr auto 1fr; column-gap: .12em }
+  .night-bottom.with-request > :first-child { grid-column: 1 }
+  .with-request .request-person { grid-area: 2 / 2; min-height: 37px }
+}
+@media (max-width: 360px), (orientation: landscape) and (max-width: 660px) {
+  .request-person { font-size: 12px; letter-spacing: 0; gap: .36em }
+  .request-person .face { width: 2.1em }
+  .request-list .option .face { width: 30px }
+  .request-list .option { gap: 5px; font-size: 14px }
+  .request-list .option > .row { gap: 7px }
+}
+@media (orientation: portrait) and (max-width: 360px) {
+  .with-request .plain { padding-inline: .54em; gap: .38em }
+}
+@media (orientation: landscape) and (max-width: 660px) {
+  .night-bottom.with-request { column-gap: .4em }
+  .with-request .plain { padding-inline: .46em; gap: .26em }
+  .with-request .instruction { font-size: 13px; line-height: 1.32 }
+}
+
+/* Keep both retirement outcomes visible without adding a second panel. */
+.with-passenger .watch-passenger {
+  min-height: 34px;
+  color: var(--jade);
+  font-size: .91em;
+  letter-spacing: .01em;
+  gap: .5em;
+}
+.watch-passenger .face { width: 2em }
+.watch-passenger .i { width: .85em }
+.with-passenger .tab {
+  flex-direction: column;
+  gap: .13em;
+  line-height: 1.24;
+  padding: .28em .42em;
+}
+.with-passenger .tab small { font-size: max(12px, .88em); color: var(--jade) }
+.slot .with-ride { white-space: nowrap }
+.slot-ride { font-weight: 500; font-size: .91em }
+.slot-ride::before { content: "·"; margin-inline: .22em }
+@media (max-width: 355px), (orientation: landscape) and (max-height: 565px) {
+  .pick-label.with-passenger { gap: .2em }
+  .with-passenger .tab { padding-inline: .25em; font-size: 12px }
+  .watch-passenger .face { width: 1.8em }
+  .slot .with-ride { font-size: 12px }
+  .slot.on .with-ride::before { content: "停·" }
+  .slot-ride { font-size: 11px }
+}
+@media (orientation: landscape) and (max-width: 865px) {
+  .slot .branch-name { font-size: 11px }
+}

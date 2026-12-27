@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "entry": "F:\\singularity-harvest\\experiments\\market-v2\\prototype\\index.html",
+  "checks": [
+    {
+      "id": "isolated-path",
+      "ok": true,
+      "detail": "F:\\singularity-harvest\\experiments\\market-v2"
+    },
+    {
+      "id": "entry-exists",
+      "ok": true,
+      "detail": "F:\\singularity-harvest\\experiments\\market-v2\\prototype\\index.html"
+    },
+    {
+      "id": "formal-diff-empty",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "selector-objective",
+      "ok": true,
+      "detail": "objective"
+    },
+    {
+      "id": "selector-preview",
+      "ok": true,
+      "detail": "preview"
+    },
+    {
+      "id": "selector-morning-consequence",
+      "ok": true,
+      "detail": "morning-consequence"
+    },
+    {
+      "id": "selector-night-two",
+      "ok": true,
+      "detail": "night-two"
+    },
+    {
+      "id": "objective-readable",
+      "ok": true,
+      "detail": "目标 2 颗　·　松手前先看预演"
+    },
+    {
+      "id": "canonical-api",
+      "ok": true,
+      "detail": "window.__marketV2Test.runCanonical()"
+    },
+    {
+      "id": "canonical-shape",
+      "ok": true,
+      "detail": "{\"preview\":{\"stars\":2,\"destination\":\"灯塔\"},\"actual\":{\"stars\":2,\"destination\":\"灯塔\"},\"morning\":{\"id\":\"lighthouse\",\"before\":\"灯塔熄灭\",\"after\":\"灯塔亮起\"},\"nextNight\":{\"visible\":true,\"cause\":\"旧浪亮在灯塔旁\"}}"
+    },
+    {
+      "id": "preview-stars-match",
+      "ok": true,
+      "detail": "{\"preview\":{\"stars\":2,\"destination\":\"灯塔\"},\"actual\":{\"stars\":2,\"destination\":\"灯塔\"},\"morning\":{\"id\":\"lighthouse\",\"before\":\"灯塔熄灭\",\"after\":\"灯塔亮起\"},\"nextNight\":{\"visible\":true,\"cause\":\"旧浪亮在灯塔旁\"}}"
+    },
+    {
+      "id": "preview-destination-match",
+      "ok": true,
+      "detail": "{\"preview\":{\"stars\":2,\"destination\":\"灯塔\"},\"actual\":{\"stars\":2,\"destination\":\"灯塔\"},\"morning\":{\"id\":\"lighthouse\",\"before\":\"灯塔熄灭\",\"after\":\"灯塔亮起\"},\"nextNight\":{\"visible\":true,\"cause\":\"旧浪亮在灯塔旁\"}}"
+    },
+    {
+      "id": "morning-change-visible",
+      "ok": true,
+      "detail": "{\"id\":\"lighthouse\",\"before\":\"灯塔熄灭\",\"after\":\"灯塔亮起\"}"
+    },
+    {
+      "id": "next-night-reads-change",
+      "ok": true,
+      "detail": "{\"visible\":true,\"cause\":\"旧浪亮在灯塔旁\"}"
+    },
+    {
+      "id": "no-page-errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "no-external-network",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "canonical": {
+    "preview": {
+      "stars": 2,
+      "destination": "灯塔"
+    },
+    "actual": {
+      "stars": 2,
+      "destination": "灯塔"
+    },
+    "morning": {
+      "id": "lighthouse",
+      "before": "灯塔熄灭",
+      "after": "灯塔亮起"
+    },
+    "nextNight": {
+      "visible": true,
+      "cause": "旧浪亮在灯塔旁"
+    }
+  }
+}

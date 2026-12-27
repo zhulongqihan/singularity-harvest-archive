@@ -1,0 +1,107 @@
+#space.remembered-field {
+  width:min(100vw, calc(100dvh * var(--remembered-ratio)));
+  height:min(100dvh, calc(100vw / var(--remembered-ratio)));
+  margin:auto;
+}
+.flight-book {display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;max-height:min(80dvh,660px)}
+.panel:has(.flight-book) {padding:18px 20px;width:min(475px,94vw);overflow:hidden;background:#0d1922;border-color:#40606e}
+.panel .flight-book header {margin:0 0 12px}
+.flight-book nav {display:flex;border-bottom:1px solid #405361;margin-bottom:10px}
+.flight-book nav button {flex:1;font:15px var(--sans);min-height:45px;color:#9db8c1;padding:0 1px}
+.flight-book nav button[aria-pressed=true] {color:var(--gold);border-bottom:2px solid var(--gold)}
+.flight-page {overflow:auto;min-height:0;scrollbar-color:#3c575f transparent;scrollbar-width:thin;overscroll-behavior:contain}
+.flight-page small {display:block;color:#adbec8;font:14px/1.6 var(--sans)}
+.flight-page p {font-size:15px;margin:4px 0}
+.flight-page .outfit-caption,.flight-page .flight-empty {color:#e9d0a1;margin:6px 0 4px}
+.flight-page .flight-meta {padding:6px 0 11px;border-bottom:1px solid var(--line)}
+.flight-meta small span {display:inline-block;white-space:nowrap}
+.flight-meta p {display:flex;gap:4px 14px;flex-wrap:wrap}
+.flight-meta p span {overflow-wrap:anywhere}
+@media(max-width:900px) {
+  .balances {display:grid;gap:4px}
+  .balances>div {gap:5px}
+  .balances b {font-size:16px;white-space:nowrap}
+  .balances small {display:none}
+}
+.flight-meta strong {color:#bbebec;font-weight:550}
+.outfit-list {margin-top:10px}
+.outfit-list>button,.outfit-list>div {display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:46px;border-top:1px solid #20333d;width:100%;padding:0 7px;font:16px var(--sans)}
+.outfit-list>button:hover {background:#132730}
+.outfit-list>button:focus-visible {outline-offset:-3px}
+.outfit-list b {text-align:right;font-size:14px;color:#c3cdd0;font-weight:400}
+.outfit-list .flight-off {color:#d5b9eb}
+@media(max-width:365px) {
+  .outfit-list>button,.outfit-list>div {padding-inline:1px}
+  .outfit-list b {font-size:13px}
+}
+.outfit-list .flight-ready {color:#7ce1e6}
+.flight-repeat {margin-top:10px;min-height:44px;background:#173b43;border:1px solid #61999e;color:#d6fbfc;font-size:16px}
+.report .gear-link {display:block;margin:3px auto 12px;color:#b6e0e1;min-height:36px;font-size:14px}
+.retry-table {width:100%;font:15px/2 var(--sans);border-collapse:collapse;font-variant-numeric:tabular-nums}
+.retry-table th {color:#b4c4ca;font-weight:400}
+.retry-table tr {border-bottom:1px solid var(--line)}
+.retry-table tbody tr:last-child {color:var(--gold)}
+.retry-table td {overflow-wrap:anywhere;min-width:2em;padding:4px 1px}
+.retry-table th {white-space:nowrap}
+.report .harvested {font-size:clamp(21px,5.7vw,34px);overflow-wrap:anywhere}
+.harvested span {white-space:nowrap}
+.report .practice-actions .launch {min-width:0}
+@media(max-width:480px) {
+  .panel:has(.flight-book) {padding:13px 12px}
+  .flight-book nav button {font-size:14px}
+  .flight-book {max-height:85dvh}
+  .retry-table {font-size:13px}
+  .title-copy .title-actions {gap:9px}
+  .title-actions .launch {min-width:0;padding:0 14px;gap:15px}
+  .title-actions .secondary {padding:12px 14px}
+  .report {padding:20px 14px}
+  .report .practice-actions .launch {padding:0 14px}
+  .title-copy .candidate-note {margin:4px 0 11px}
+  .run-caption {letter-spacing:.04em}
+  .capture {gap:5px}
+  .balances {display:grid;gap:3px;max-width:31vw}
+  .balances>div {gap:4px}
+  .balances b {font-size:13px;overflow-wrap:anywhere}
+  .balances svg {flex-shrink:0}
+}
+@media(max-width:390px) {
+  .title-copy {left:6%;right:4%}
+  .title-copy .launch {font-size:14px;gap:11px}
+  .title-actions .secondary {padding:12px 10px}
+  .tools {gap:4px;right:12px}
+  .clock small {letter-spacing:.07em}
+  .clock .tier-bonuses {max-width:100px}
+  .first-guide {font-size:11px;white-space:normal;text-align:center;width:90%}
+  .report dd {font-size:16px}
+  .report .gear-link {font-size:13px}
+  .specimens span {letter-spacing:0}
+}
+@media(max-height:710px) and (orientation:portrait) {
+  .title-copy {top:45%}
+  .object-tag {display:none}
+  .title-copy p {margin:6px 0 8px}
+  .title-copy .candidate-note {margin:4px 0 7px}
+  .title-en {font-size:13px}
+  .title-copy h1 {font-size:40px}
+}
+@media(max-height:595px) and (orientation:portrait) {
+  .title-copy {top:45%}
+  .title-copy h1 {font-size:37px}
+  .title-copy .title-actions {gap:7px}
+  .title-copy .focus-link {padding-block:6px}
+  .specimens button {padding-inline:0}
+  .field-guide {padding-top:5px}
+}
+@media(max-height:430px) and (orientation:landscape) {
+  .title-copy h1 {font-size:34px}
+  .title-en {font-size:12px}
+  .title-copy {top:49%}
+  .title-copy p {margin:4px 0;line-height:1.35}
+  .title-copy .focus-link {padding:4px 0}
+  .field-guide {bottom:1%;padding-top:4px}
+  .field-guide small,.object-tag {display:none}
+  .specimens span {font-size:11px}
+  .specimens svg {width:23px;height:23px}
+  .specimens button {gap:4px}
+  .flight-book {max-height:76dvh}
+}

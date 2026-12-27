@@ -1,0 +1,116 @@
+{
+  "status": "PASS_WITH_WARNINGS",
+  "entry": "F:\\singularity-harvest\\experiments\\market-v2\\prototype\\index.html",
+  "paths": [
+    {
+      "name": "miss-target",
+      "expectSuccess": false,
+      "beforeUp": {
+        "objectiveStars": 2,
+        "previewStars": 0,
+        "arrival": false,
+        "morningChange": "",
+        "nightTwoChange": ""
+      },
+      "preCommit": {
+        "objectiveStars": 2,
+        "previewStars": 0,
+        "arrival": true,
+        "morningChange": "",
+        "nightTwoChange": ""
+      },
+      "after": {
+        "objectiveStars": 2,
+        "previewStars": 0,
+        "arrival": true,
+        "morningChange": "",
+        "nightTwoChange": ""
+      },
+      "morningVisible": false
+    },
+    {
+      "name": "two-stars-to-lighthouse",
+      "expectSuccess": true,
+      "beforeUp": {
+        "objectiveStars": 2,
+        "previewStars": 2,
+        "arrival": false,
+        "morningChange": "",
+        "nightTwoChange": ""
+      },
+      "preCommit": {
+        "objectiveStars": 2,
+        "previewStars": 2,
+        "arrival": true,
+        "morningChange": "",
+        "nightTwoChange": ""
+      },
+      "after": {
+        "objectiveStars": 2,
+        "previewStars": 2,
+        "arrival": true,
+        "morningChange": "灯塔亮起",
+        "nightTwoChange": ""
+      },
+      "morningVisible": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "isolated-path",
+      "ok": true,
+      "detail": "F:\\singularity-harvest\\experiments\\market-v2\\prototype\\index.html"
+    },
+    {
+      "id": "entry-exists",
+      "ok": true,
+      "detail": "F:\\singularity-harvest\\experiments\\market-v2\\prototype\\index.html"
+    },
+    {
+      "id": "formal-diff-empty",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "id": "miss-target-real-pointer",
+      "ok": true,
+      "detail": "{\"name\":\"miss-target\",\"expectSuccess\":false,\"beforeUp\":{\"objectiveStars\":2,\"previewStars\":0,\"arrival\":false,\"morningChange\":\"\",\"nightTwoChange\":\"\"},\"preCommit\":{\"objectiveStars\":2,\"previewStars\":0,\"arrival\":true,\"morningChange\":\"\",\"nightTwoChange\":\"\"},\"after\":{\"objectiveStars\":2,\"previewStars\":0,\"arrival\":true,\"morningChange\":\"\",\"nightTwoChange\":\"\"},\"morningVisible\":false}"
+    },
+    {
+      "id": "miss-target-failure",
+      "ok": true,
+      "detail": "{\"name\":\"miss-target\",\"expectSuccess\":false,\"beforeUp\":{\"objectiveStars\":2,\"previewStars\":0,\"arrival\":false,\"morningChange\":\"\",\"nightTwoChange\":\"\"},\"preCommit\":{\"objectiveStars\":2,\"previewStars\":0,\"arrival\":true,\"morningChange\":\"\",\"nightTwoChange\":\"\"},\"after\":{\"objectiveStars\":2,\"previewStars\":0,\"arrival\":true,\"morningChange\":\"\",\"nightTwoChange\":\"\"},\"morningVisible\":false}"
+    },
+    {
+      "id": "two-stars-to-lighthouse-real-pointer",
+      "ok": true,
+      "detail": "{\"name\":\"two-stars-to-lighthouse\",\"expectSuccess\":true,\"beforeUp\":{\"objectiveStars\":2,\"previewStars\":2,\"arrival\":false,\"morningChange\":\"\",\"nightTwoChange\":\"\"},\"preCommit\":{\"objectiveStars\":2,\"previewStars\":2,\"arrival\":true,\"morningChange\":\"\",\"nightTwoChange\":\"\"},\"after\":{\"objectiveStars\":2,\"previewStars\":2,\"arrival\":true,\"morningChange\":\"灯塔亮起\",\"nightTwoChange\":\"\"},\"morningVisible\":true}"
+    },
+    {
+      "id": "two-stars-to-lighthouse-success",
+      "ok": true,
+      "detail": "{\"name\":\"two-stars-to-lighthouse\",\"expectSuccess\":true,\"beforeUp\":{\"objectiveStars\":2,\"previewStars\":2,\"arrival\":false,\"morningChange\":\"\",\"nightTwoChange\":\"\"},\"preCommit\":{\"objectiveStars\":2,\"previewStars\":2,\"arrival\":true,\"morningChange\":\"\",\"nightTwoChange\":\"\"},\"after\":{\"objectiveStars\":2,\"previewStars\":2,\"arrival\":true,\"morningChange\":\"灯塔亮起\",\"nightTwoChange\":\"\"},\"morningVisible\":true}"
+    },
+    {
+      "id": "two-different-paths",
+      "ok": true,
+      "detail": "real pointer paths recorded"
+    },
+    {
+      "id": "no-page-errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "no-external-network",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "warnings": [
+    "third-night-role-choice-not-implemented-in-market-v2-prototype"
+  ],
+  "thirdNight": "not-implemented"
+}

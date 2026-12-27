@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091a24">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>末班渡 · 奇点收割</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="stage" tabindex="-1">
+ <section id="home" hidden aria-label="末班渡">
+  <div class="panorama" aria-hidden="true"><img id="lu" alt=""><img id="yun" alt=""></div>
+  <div class="mist"></div>
+  <div id="snowfall" aria-hidden="true"></div>
+  <button class="port-link" data-a="ports" id="location" aria-haspopup="dialog"></button>
+  <div class="cover-type">
+   <div class="cycle">奇点收割<i></i></div>
+   <h1><img id="logotype" alt="末班渡"></h1>
+   <div class="story" id="story"></div>
+   <div class="home-actions" id="actions"></div>
+  </div>
+  <div class="dock-links" id="deck"></div>
+  <button class="nameplate" data-a="swap" id="ferryman"></button>
+ </section>
+ <section id="crossing" hidden aria-label="夜间行船">
+  <div id="water"><canvas id="game" aria-label="航行水面。按住收拢星光，松开驶向亮起的渡口。"></canvas></div>
+  <div id="hud"></div>
+ </section>
+ <section id="morning" hidden aria-label="航图与早班"></section>
+ <section id="ending" hidden aria-label="收班"></section>
+ <div id="quick"></div>
+ <button id="save-note" data-a="backup" hidden>仅本窗有效　另存航图</button>
+ <div id="toast" hidden role="status" aria-live="polite"></div>
+ <input id="file" type="file" accept=".json,.html,application/json,text/html" hidden>
+ <dialog id="dialog" aria-labelledby="sheet-title"></dialog>
+</main>
+<noscript>请使用启用了 JavaScript 的浏览器打开《末班渡》。</noscript>
+<script id="media" type="application/json">/*ART*/</script>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
